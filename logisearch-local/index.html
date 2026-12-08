@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Calcula cubicaje y estima costes de transporte sin enviar datos a un servidor."><title>LogiSearch · Calculadoras logísticas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081222;color:#eaf2fe;font:16px/1.6 system-ui,sans-serif}main{max-width:62rem;margin:auto;padding:2rem 1rem 3rem}a{color:#71e1f1}h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.04;margin:.7rem 0}h2{font-size:1.35rem;margin:0 0 .7rem}p{margin:.5rem 0 1rem}.muted{color:#b4c6df}.eyebrow{letter-spacing:.1em;color:#71e1f1;font-weight:700;font-size:.8rem;margin-top:1.6rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1rem;margin-top:1.8rem}.panel{background:#122139;padding:1.25rem;border:1px solid #304762;border-radius:1rem}label{display:block;font-weight:600;margin:.5rem 0}input,select,button{display:block;width:100%;font:inherit;margin-top:.25rem;padding:.54rem .63rem;border-radius:.45rem;border:1px solid #55738f;background:#081222;color:inherit}button{background:#70deed;color:#071524;border-color:#70deed;margin-top:1.05rem;font-weight:750;cursor:pointer}output{display:block;margin-top:.75rem;color:#82e8d2;font-weight:680;min-height:1.6rem}small{display:block;color:#b4c6df}footer{margin-top:1.5rem}*:focus-visible{outline:2px solid #a6f1ff;outline-offset:2px}
+</style></head>
+<body><main>
+<a href="/apps/">← Volver a las apps</a>
+<p class="eyebrow">LOGISEARCH · MODO LOCAL</p>
+<h1>Calculadoras logísticas</h1>
+<p class="muted">Calcula el volumen de una expedición y estima su coste sin cuenta ni servidor. La búsqueda con IA y las tarifas en directo no están disponibles en esta versión.</p>
+<div class="grid">
+<section class="panel"><h2>Cubicaje de bultos iguales</h2><form id="volume">
+<label>Largo (cm)<input name="length" type="number" min=".01" max="100000" step="any" value="120" required></label>
+<label>Ancho (cm)<input name="width" type="number" min=".01" max="100000" step="any" value="80" required></label>
+<label>Alto (cm)<input name="height" type="number" min=".01" max="100000" step="any" value="100" required></label>
+<label>Número de bultos<input name="count" type="number" min="1" max="100000" step="1" value="1" required></label>
+<button>Calcular volumen</button><output id="volume-output" aria-live="polite"></output>
+</form></section>
+<section class="panel"><h2>Estimación de transporte</h2><form id="freight">
+<label>Modalidad<select name="mode"><option value="tierra">Terrestre</option><option value="mar">Marítimo</option><option value="aire">Aéreo</option></select></label>
+<label>Tipo de carga<select name="kind"></select></label>
+<label><span id="quantity-label">Cantidad</span><input name="quantity" type="number" min=".01" max="1000000" step="any" value="1" required></label>
+<label>Distancia (km)<input name="distance" type="number" min=".01" max="100000" step="any" value="500" required></label>
+<button>Estimar coste</button><output id="freight-output" aria-live="polite"></output><small>Estimación orientativa con los rangos del proyecto, no una cotización. No incluye impuestos ni condiciones específicas del operador.</small>
+</form></section></div>
+<footer><a href="https://github.com/manu-alvarez/LogiSearch">Código del proyecto original</a></footer>
+</main><script src="./calculator.js" defer></script></body></html>
