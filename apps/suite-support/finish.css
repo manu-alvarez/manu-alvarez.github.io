@@ -1,0 +1,116 @@
+@font-face {
+  font-family: Geist;
+  src: url("fonts/Geist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/GeistMono-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font-ui: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-data: "Geist Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --muted: #b7c5dc;
+  --radius: 14px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+body { background-size: auto, 40px 40px, 40px 40px, auto; }
+.shell {
+  border-radius: 20px;
+  border-color: rgba(var(--rgb), .28);
+  box-shadow: 0 0 44px rgba(var(--rgb), .10), 0 24px 58px #0008;
+}
+.topinner { gap: clamp(12px, 2vw, 26px); }
+.brand { font-size: 18px; font-weight: 720; }
+.mark { color: var(--hot); }
+.tabs a, .catalog { display: flex; align-items: center; justify-content: center; min-height: 44px; }
+.tabs a { font-weight: 630; border-radius: 9px; }
+.catalog:hover { text-decoration: underline; }
+.hero, .radar-l2 .hero {
+  min-height: 163px;
+  border-radius: 14px;
+  padding: clamp(15px, 2.7vw, 30px);
+  border-color: rgba(var(--rgb), .27);
+  background: radial-gradient(ellipse at 87% 45%, rgba(var(--rgb), .10), transparent 56%), linear-gradient(110deg, var(--wash), #080e1d 68%);
+}
+.hero-main { gap: clamp(12px, 1.8vw, 22px); }
+.hero h1 {
+  font-size: clamp(32px, 4.1vw, 53px);
+  font-weight: 730;
+  line-height: 1.04;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.hero p:not(.product-name) { max-width: 55ch; font-size: 15px; line-height: 1.55; }
+.hero p.product-name {
+  font: 660 11px/1.5 var(--font-data);
+  letter-spacing: .15em;
+  margin-bottom: 7px;
+}
+.signal-art { mask-image: radial-gradient(ellipse at 60% 50%, #000 48%, transparent 88%); }
+.panel { padding: clamp(14px, 1.65vw, 21px); }
+.panel h2 { font-size: clamp(18px, 1.75vw, 22px); font-weight: 690; letter-spacing: -.032em; }
+.panel-head { padding-bottom: 11px; }
+.sub, .empty, .signal, .notice, .confirm { font-size: 14px; }
+.sub, .utterance span { line-height: 1.57; }
+.utterance b { font-size: 12px; font-weight: 680; }
+.utterance span { padding: 10px 13px; overflow-wrap: anywhere; }
+.mono, .flow li::before, .metric strong, .compare-row>div:not(:first-child) strong {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+button, input:not([type=checkbox]), select { min-height: 44px; border-radius: 9px; }
+button { font-weight: 670; }
+label { font-weight: 650; }
+textarea { border-radius: 9px; }
+.confirm { padding: 10px 11px; border: 1px solid var(--border); border-radius: 9px; background: #0a1628; cursor: pointer; }
+.confirm:has(input:checked) { border-color: var(--hot); }
+.compare-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 12px;
+  padding: 13px;
+  gap: 8px 12px;
+}
+.compare-row>div:first-child, .compare-row .method { grid-column: 1 / -1; }
+.compare-row>div:not(:first-child) {
+  padding: 8px 10px;
+  background: #070e204d;
+  border: 1px solid #ffffff15;
+  border-radius: 8px;
+}
+.compare-row>div:not(:first-child) strong { font-size: clamp(24px, 3.2vw, 33px); }
+.compare-row .method { justify-self: start; min-height: 44px; }
+.metric { border-radius: 8px; padding: 5px 9px; }
+.ticket { min-height: 48px; }
+.tag { white-space: normal; }
+@media (min-width: 1120px) {
+  .compare-row { grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); }
+  .compare-row>div:first-child { grid-column: auto; }
+}
+@media (max-width: 900px) {
+  .catalog { margin-left: 0; font-size: 12px; }
+}
+@media (max-width: 720px) {
+  .topinner { gap: 4px 11px; }
+  .catalog { order: 4; width: 100%; justify-content: flex-start; padding-inline: 5px; }
+  .hero, .radar-l2 .hero { min-height: 132px; }
+  .hero-main { min-width: 0; }
+  .hero h1 { font-size: clamp(28px, 7.5vw, 38px); }
+  .hero p:not(.product-name) { font-size: 14px; }
+  .signal-art { opacity: .21; }
+  .compare-row .method { justify-self: stretch; text-align: center; }
+}
+@media (max-width: 420px) {
+  .hero-icon { display: none; }
+}
+@media (min-width: 350px) and (max-width: 720px) {
+  .tabs { flex: 1 1 62%; }
+  .catalog { width: auto; margin-left: auto; padding-inline: 2px; }
+}
