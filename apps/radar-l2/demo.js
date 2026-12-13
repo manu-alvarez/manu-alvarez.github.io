@@ -79,19 +79,49 @@ function reason(t,g){
 }
 function compare(){
  const total=records.filter(t=>t.related).length;
+ const measured=$('scenario').value!=='handoff';const tally={};
  for (const m of ['context','simple']){
    const groups=comparison[m];
    const ids=new Set(groups.flatMap(g=>g.batch.map(t=>t.id)));
-   $(m+'Related').textContent=$('scenario').value==='handoff'?'N/D':records.filter(t=>t.related&&ids.has(t.id)).length+'/'+total;
-   $(m+'False').textContent=$('scenario').value==='handoff'?'N/D':String(records.filter(t=>!t.related&&ids.has(t.id)).length);
+   const hits=records.filter(t=>t.related&&ids.has(t.id)).length;
+   const falsePos=records.filter(t=>!t.related&&ids.has(t.id)).length;
+   tally[m]={hits,falsePos};
+   $(m+'Related').textContent=measured?hits+'/'+total:'N/D';
+   $(m+'False').textContent=measured?String(falsePos):'N/D';
    const row=document.querySelector('[data-method="'+m+'"]');
+   const bar=row.querySelector('.measure');bar.hidden=!measured;
+   bar.style.setProperty('--coverage',total?100*hits/total+'%':'0%');
+   const cell=$(m+'False').parentElement;cell.classList.add('false-cell');cell.dataset.false=measured?(falsePos?'positive':'zero'):'unknown';
    const current=m===$('mode').value;
    row.classList.toggle('selected',current);
    const button=row.querySelector('button');button.disabled=false;button.setAttribute('aria-pressed',String(current));
  }
  $('compare-note').textContent='Ambos métodos usan los mismos tickets, ventana y umbral.';
+ const delta=tally.simple.falsePos-tally.context.falsePos,gap=tally.simple.hits-tally.context.hits;
+ const diff=delta>0?delta+(delta===1?' falso positivo menos':' falsos positivos menos')+' con contexto':delta<0?'Más falsos positivos con contexto':'Mismos falsos positivos';
+ const coverage=gap>0?' · '+gap+(gap===1?' relacionado menos':' relacionados menos')+' con contexto':gap<0?' · Más relacionados con contexto':' · Misma cobertura';
+ $('comparison-insight').textContent=measured?diff+coverage+'.':'Cola recibida sin etiquetas de referencia. No se calcula precisión ni cobertura.';
 }
 
+function renderScale(candidates){
+ const scale=$('time-scale');
+ scale.replaceChildren();
+ const win=Number($('window').value);
+ const first=results.reduce((a,g)=>!a||g.batch[0].t<a.t?g.batch[0]:a,null);
+ const start=Math.min(...records.map(t=>t.t)),end=Math.max(...records.map(t=>t.t),first?first.t+win:start+win,start+1);
+ const pos=x=>100*(x-start)/(end-start)+'%';
+ $('window-caption').textContent='Ventana activa · '+win+' min · Umbral '+$('min').value+(first?' · Desde '+first.hour+' (primer grupo)':' · Sin grupo');
+ const track=el('div',null,'time-track');
+ if(first){
+  const band=el('span',null,'time-band');band.style.left=pos(first.t);band.style.width=100*win/(end-start)+'%';track.append(band);
+ }
+ for(const ticket of records){
+  const dot=el('span',null,'time-dot');dot.style.left=pos(ticket.t);dot.dataset.match=candidates.has(ticket.id)?'included':'excluded';track.append(dot);
+ }
+ const labels=el('div',null,'time-labels');
+ labels.append(el('span',records[0]?.hour||'Inicio'),el('span','+'+(end-start)+' min'));
+ scale.append(track,labels);
+}
 function render(){
 compare();
 const candidates=new Set(results.flatMap(g=>g.batch.map(t=>t.id)));
@@ -99,9 +129,11 @@ $('groupsCount').textContent=String(results.length);
 $('coverage').textContent=$('scenario').value==='handoff'?'N/D':records.filter(t=>t.related&&candidates.has(t.id)).length+'/'+records.filter(t=>t.related).length;
 $('falseCount').textContent=$('scenario').value==='handoff'?'N/D':String(records.filter(t=>!t.related&&candidates.has(t.id)).length);
 const tickets=$('tickets');tickets.replaceChildren();
+renderScale(candidates);
 for(const t of records){const row=el('li',null,'ticket'),a=el('div',null,'mono'),b=el('div');a.append(el('small',t.hour),el('strong',t.id));b.append(el('span',t.body),el('small',(t.site||'Sede por confirmar')+' · '+(t.sig||'Síntoma por confirmar')));const matched=results.find(g=>g.batch.includes(t));
 const reference=matched||results.find(g=>keyFor(t,g.mode)===keyFor(g.batch[0],g.mode))||results[0];
-b.append(el('small',reference?reason(t,reference):$('mode').value==='context'&&!t.site?'Excluido: falta sede':$('mode').value==='context'&&!t.sig?'Excluido: falta síntoma':'Sin grupo: no se alcanza el umbral en la ventana.'));
+row.dataset.match=matched?'included':'excluded';
+b.append(el('small',reference?reason(t,reference):$('mode').value==='context'&&!t.site?'Excluido: falta sede':$('mode').value==='context'&&!t.sig?'Excluido: falta síntoma':'Sin grupo: no se alcanza el umbral en la ventana.','reason-line'));
 row.append(a,b,el('span',matched?'En el grupo':'Fuera del grupo',matched?'tag':'tag out'));tickets.append(row);}
 $('status').textContent=!results.length?'No hay grupo con estos parámetros. Prueba una ventana mayor o baja el umbral.':results.length+' grupo'+(results.length===1?' sugerido.':'s sugeridos.')+' Ninguna decisión se envía fuera de la demo.';
 const container=$('groups');container.replaceChildren();
@@ -134,7 +166,8 @@ if(g.decision){
      }
      g.decision={value,reason:reasonLabel};decisions.set(g.decisionKey,g.decision);
      const time=new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());
-     audit.push(time+' · Grupo '+value+': '+g.batch.map(x=>x.id).join(', ')+' ('+(g.mode==='context'?'contexto':'regla simple')+').'+(reasonLabel?' Motivo: '+reasonLabel+'.':''));
+     audit.push({time,value,detail:'Grupo '+value+': '+g.batch.map(x=>x.id).join(', ')+' ('+(g.mode==='context'?'contexto':'regla simple')+').'+(reasonLabel?' Motivo: '+reasonLabel+'.':'')});
+     document.dispatchEvent(new CustomEvent('suite-feedback',{detail:'decision'}));
      render();$('status').focus();
    });
    a.append(btn);
@@ -142,10 +175,16 @@ if(g.decision){
  d.append(label,select,hint,a);
 }
 container.append(d);}
-$('audit').replaceChildren();for(const x of (audit.length?audit:['Todavía no hay decisiones.']))$('audit').append(el('li',x));
+$('audit').replaceChildren();
+if(!audit.length)$('audit').append(el('li','Todavía no hay decisiones.'));
+for(const x of audit){
+ const item=el('li',null,'audit-entry'),clock=el('time',x.time),badge=el('span',x.value==='confirmado'?'Confirmado':'Descartado','audit-badge');
+ clock.dateTime=x.time;badge.dataset.kind=x.value;
+ item.append(clock,badge,el('span',x.detail));$('audit').append(item);
+}
 }
 $('empty-handoff').addEventListener('click',()=>{
- try{SuiteHandoff.clear();for(const key of decisions.keys())if(JSON.parse(key)[0]==='handoff')decisions.delete(key);load();}
+ try{SuiteHandoff.clear();document.dispatchEvent(new Event('suite-handoff-changed'));for(const key of decisions.keys())if(JSON.parse(key)[0]==='handoff')decisions.delete(key);load();}
  catch{$('handoff-status').textContent='No se pudo vaciar la cola de esta sesión.';}
 });
 $('status').tabIndex=-1;
