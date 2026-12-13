@@ -1,0 +1,51 @@
+const cfg=globalThis.LOGISEARCH_BACKEND;
+let pending,session,loader;
+const fields={generate:'prompt',search:'query',image:'prompt'};
+const errText=(r,p)=>p?.error||(r.status===429?'Se ha agotado la cuota de hoy.':'El servicio no está disponible.');
+const fetchJson=async(path,body,token)=>{
+ const r=await fetch(cfg.endpoint+path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(30000)});
+ if(path==='/image'&&r.ok){const mime=r.headers.get('content-type');if(!/^image\/(png|jpeg|webp)$/.test(mime||''))throw Error('Imagen no válida.');return URL.createObjectURL(await r.blob());}
+ const data=await r.json().catch(()=>({}));
+ if(!r.ok){const e=Error(errText(r,data));e.status=r.status;throw e;}return data;
+};
+function loadChallenge(){
+ if(globalThis.turnstile)return Promise.resolve();
+ if(!loader)loader=new Promise((res,rej)=>{
+  const js=document.createElement('script');js.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';js.async=true;js.defer=true;
+  const timer=setTimeout(()=>{js.remove();rej(Error('No se pudo cargar la verificación.'));},12000);
+  js.onload=()=>{clearTimeout(timer);res()};js.onerror=()=>{clearTimeout(timer);js.remove();rej(Error('No se pudo cargar la verificación.'));};
+  document.head.append(js);
+ }).catch(e=>{loader=undefined;throw e});
+ return loader;
+}
+function beginSession(){
+ if(session?.expires>Date.now()+5_000)return Promise.resolve(session.token);
+ if(!pending)pending=(async()=>{
+  if(!cfg?.endpoint||!cfg?.sitekey)throw Error('La búsqueda no está disponible en este momento.');
+  await loadChallenge();
+  return await new Promise((resolve,reject)=>{
+   const box=document.createElement('dialog');box.style.cssText='max-width:min(440px,92vw);border:1px solid #247a8b;border-radius:14px;background:#10202c;color:#edfaff;padding:1.35rem';box.setAttribute('aria-label','Verificación de LogiSearch');
+   box.innerHTML='<h2>Activar búsqueda e IA</h2><p>Verificación de Cloudflare para proteger el servicio gratuito. Evita incluir datos personales en las consultas.</p><div></div><p role="status" aria-live="polite"></p><button type="button">Cancelar</button>';
+   const panel=box.querySelector('div'), status=box.querySelector('[role=status]');let id,settled=false;
+   const done=(e,result)=>{if(settled)return;settled=true;clearTimeout(timer);if(id!==undefined)globalThis.turnstile.remove(id);box.close();box.remove();e?reject(e):resolve(result)};
+   const timer=setTimeout(()=>done(Error('Verificación caducada. Vuelve a intentarlo.')),120000);
+   box.querySelector('button').onclick=()=>done(Error('Verificación cancelada.'));
+   box.addEventListener('cancel',e=>{e.preventDefault();done(Error('Verificación cancelada.'));});
+   document.body.append(box);box.showModal();
+   try{id=globalThis.turnstile.render(panel,{sitekey:cfg.sitekey,action:'logisearch_session',theme:'auto',callback:async response=>{
+    status.textContent='Verificando acceso…';
+    try{const x=await fetchJson('/session',{response});if(!x.token||!x.expires)throw Error('La sesión no se pudo abrir.');session=x;done(null,session.token);}catch(e){done(e);}
+   },'error-callback':()=>done(Error('Cloudflare no pudo verificar la sesión.')),'expired-callback':()=>done(Error('Verificación caducada.'))});
+   }catch(e){done(e);}
+  });
+ })().finally(()=>{pending=undefined;});
+ return pending;
+}
+export async function gateway(action,payload){
+ if(!Object.hasOwn(fields,action)||typeof payload?.[fields[action]]!=='string')throw Error('Solicitud no válida.');
+ const token=await beginSession();
+ try{return await fetchJson('/'+action,payload,token);}catch(e){
+  if(e.status!==401)throw e;
+  session=undefined;return await fetchJson('/'+action,payload,await beginSession());
+ }
+}
