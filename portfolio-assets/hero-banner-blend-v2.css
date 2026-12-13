@@ -1,0 +1,51 @@
+/* The original portfolio banner is decorative; the searchable heading and links remain in the page. */
+#inicio {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: clamp(1.35rem, 3.2vw, 2.75rem);
+  min-height: auto;
+  padding-top: clamp(4.5rem, 6.4vw, 6rem);
+}
+
+#inicio::before {
+  content: "";
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  flex: none;
+  display: block;
+  width: min(calc(100% - 2rem), 76rem);
+  aspect-ratio: 4 / 1;
+  background: transparent url('./hero-manuelalvarez-dev.webp') center / 100% 100% no-repeat;
+  /* Fade the picture itself into the existing hero, not into a solid overlay. */
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 70%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 70%, transparent);
+  pointer-events: none;
+}
+
+#inicio > div:first-child {
+  opacity: 1;
+  background: radial-gradient(ellipse at 82% 55%, rgb(34 211 238 / 9%), transparent 58%) !important;
+}
+
+#inicio > .relative {
+  width: 100%;
+}
+
+@supports (mask-composite: intersect) {
+  #inicio::before {
+    mask-image: linear-gradient(180deg, transparent, #000 14%, #000 70%, transparent),
+      linear-gradient(90deg, transparent, #000 4%, #000 95%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+@media (max-width: 640px) {
+  #inicio { gap: 1rem; }
+  #inicio::before {
+    aspect-ratio: 2.68 / 1;
+    background-size: 150% auto;
+    background-position: 66% center;
+  }
+}
