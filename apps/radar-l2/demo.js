@@ -18,26 +18,57 @@ mail:{base:'11:',service:'Correo',rows:[
  [7,'Centro','Timeout de sincronización','Sincronización parada en el cliente',true],
  [8,'Centro','Acceso delegado sin permiso','No se abre un buzón compartido',false]
 ]}};
-let records=[],results=[],audit=[],ran=false;
+let records=[],results=[],audit=[],comparison={},decisions=new Map();
 function el(tag,txt,cls){const o=document.createElement(tag);if(txt!=null)o.textContent=txt;if(cls)o.className=cls;return o;}
-function load(){const key=$('scenario').value,s=db[key];records=s.rows.map((r,j)=>({id:(key==='vpn'?'VPN':'COR')+'-'+String(j+1).padStart(2,'0'),t:r[0],hour:s.base+String(r[0]).padStart(2,'0'),site:r[1],sig:r[2],body:r[3],related:r[4],service:s.service}));clearResults();}
-function clearResults(){results=[];ran=false;render();}
-function groupFor(mode,win,min){const by=new Map();for(const t of records){const key=mode==='simple'?t.service:[t.service,t.site,t.sig].join('|');if(!by.has(key))by.set(key,[]);by.get(key).push(t);}const found=[];for(const list of by.values()){let rest=[...list];while(rest.length>=min){const batch=rest.filter(t=>t.t-rest[0].t<=win);if(batch.length>=min){found.push({batch,mode,decision:null});rest=rest.slice(batch.length);}else rest=rest.slice(1);}}
-return found;}
-function analyze(){results=groupFor($('mode').value,Number($('window').value),Number($('min').value));ran=true;render();}
+function load(){const key=$('scenario').value,s=db[key];records=s.rows.map((r,j)=>({id:(key==='vpn'?'VPN':'COR')+'-'+String(j+1).padStart(2,'0'),t:r[0],hour:s.base+String(r[0]).padStart(2,'0'),site:r[1],sig:r[2],body:r[3],related:r[4],service:s.service}));analyze();}
+function keyFor(t,mode){return JSON.stringify(mode==='simple'?[t.service]:[t.service,t.site,t.sig]);}
+function evaluate(t,anchor,mode,win){
+ if(t.service!==anchor.service)return 'servicio distinto';
+ if(mode==='context'&&t.site!==anchor.site)return 'sede distinta ('+t.site+' frente a '+anchor.site+')';
+ if(mode==='context'&&t.sig!==anchor.sig)return 'síntoma distinto ('+t.sig+')';
+ if(t.t<anchor.t||t.t-anchor.t>win)return 'fuera de ventana desde '+anchor.hour;
+ return null;
+}
+function groupFor(mode,win,min){
+ const by=new Map();
+ for(const t of records){const key=keyFor(t,mode);if(!by.has(key))by.set(key,[]);by.get(key).push(t);}
+ const found=[];
+ for(const list of by.values()){
+   let rest=[...list].sort((a,b)=>a.t-b.t||a.id.localeCompare(b.id));
+   while(rest.length>=min){
+     const batch=rest.filter(t=>!evaluate(t,rest[0],mode,win));
+     if(batch.length>=min){
+       const decisionKey=JSON.stringify([$('scenario').value,mode,win,min,batch.map(t=>t.id)]);
+       found.push({batch,mode,decisionKey,decision:decisions.get(decisionKey)||null});
+       rest=rest.slice(batch.length);
+     }else rest=rest.slice(1);
+   }
+ }
+ return found;
+}
+function analyze(){
+ const win=Number($('window').value),min=Number($('min').value);
+ comparison={context:groupFor('context',win,min),simple:groupFor('simple',win,min)};
+ results=comparison[$('mode').value];render();
+}
+function reason(t,g){
+ if(g.batch.includes(t))return g.mode==='context'?'Incluido: mismo servicio, sede y síntoma en ventana':'Incluido: mismo servicio en ventana';
+ const why=evaluate(t,g.batch[0],g.mode,Number($('window').value));
+ return why?'Excluido: '+why:'Fuera de este grupo: asignado a otra ventana de análisis';
+}
 function compare(){
  const total=records.filter(t=>t.related).length;
  for (const m of ['context','simple']){
-   const groups=ran?groupFor(m,Number($('window').value),Number($('min').value)):[];
+   const groups=comparison[m];
    const ids=new Set(groups.flatMap(g=>g.batch.map(t=>t.id)));
-   $(m+'Related').textContent=ran?records.filter(t=>t.related&&ids.has(t.id)).length+'/'+total:'—';
-   $(m+'False').textContent=ran?String(records.filter(t=>!t.related&&ids.has(t.id)).length):'—';
+   $(m+'Related').textContent=records.filter(t=>t.related&&ids.has(t.id)).length+'/'+total;
+   $(m+'False').textContent=String(records.filter(t=>!t.related&&ids.has(t.id)).length);
    const row=document.querySelector('[data-method="'+m+'"]');
-   const current=ran&&m===$('mode').value;
+   const current=m===$('mode').value;
    row.classList.toggle('selected',current);
-   const button=row.querySelector('button');button.disabled=!ran;button.setAttribute('aria-pressed',String(current));
+   const button=row.querySelector('button');button.disabled=false;button.setAttribute('aria-pressed',String(current));
  }
- $('compare-note').textContent=ran?'Ambos métodos usan los mismos tickets, ventana y umbral.':'Pulsa «Analizar tickets» para comparar ambos métodos.';
+ $('compare-note').textContent='Ambos métodos usan los mismos tickets, ventana y umbral.';
 }
 
 function render(){
@@ -47,25 +78,29 @@ $('groupsCount').textContent=String(results.length);
 $('coverage').textContent=records.filter(t=>t.related&&candidates.has(t.id)).length+'/'+records.filter(t=>t.related).length;
 $('falseCount').textContent=String(records.filter(t=>!t.related&&candidates.has(t.id)).length);
 const tickets=$('tickets');tickets.replaceChildren();
-for(const t of records){const row=el('li',null,'ticket'),a=el('div',null,'mono'),b=el('div');a.append(el('small',t.hour),el('strong',t.id));b.append(el('span',t.body),el('small',t.site+' · '+t.sig));row.append(a,b);if(ran){const yes=candidates.has(t.id);row.append(el('span',yes?'En el grupo':'Fuera del grupo',yes?'tag':'tag out'));}tickets.append(row);}
-$('status').textContent=!ran?'Pulsa «Analizar tickets» para ver propuestas.':!results.length?'No hay grupo con estos parámetros. Prueba una ventana mayor o baja el umbral.':results.length+' grupo'+(results.length===1?' sugerido.':'s sugeridos.')+' Ninguna decisión se envía fuera de la demo.';
+for(const t of records){const row=el('li',null,'ticket'),a=el('div',null,'mono'),b=el('div');a.append(el('small',t.hour),el('strong',t.id));b.append(el('span',t.body),el('small',t.site+' · '+t.sig));const matched=results.find(g=>g.batch.includes(t));
+const reference=matched||results.find(g=>keyFor(t,g.mode)===keyFor(g.batch[0],g.mode))||results[0];
+b.append(el('small',reference?reason(t,reference):'Sin grupo: no se alcanza el umbral en la ventana.'));
+row.append(a,b,el('span',matched?'En el grupo':'Fuera del grupo',matched?'tag':'tag out'));tickets.append(row);}
+$('status').textContent=!results.length?'No hay grupo con estos parámetros. Prueba una ventana mayor o baja el umbral.':results.length+' grupo'+(results.length===1?' sugerido.':'s sugeridos.')+' Ninguna decisión se envía fuera de la demo.';
 const container=$('groups');container.replaceChildren();
 for(const g of results){const t=g.batch[0],d=el('details',null,'group');d.open=true;
 d.append(el('summary',g.mode==='simple'?t.service+' · coincidencia por servicio':t.service+' · '+t.sig),
 el('p',g.mode==='simple'?'La regla solo comprueba el servicio y la ventana; no distingue causas.':'Coinciden servicio, sede ('+t.site+') y síntoma estructurado.'),
 el('p',g.batch.map(x=>x.id).join(', ')+' · '+g.batch[0].hour+'–'+g.batch.at(-1).hour));
-const keep=new Set(g.batch.map(x=>x.id));const excluded=records.filter(x=>!keep.has(x.id));
-if(excluded.length)d.append(el('p','Fuera de este grupo: '+excluded.map(x=>x.id+' ('+((g.mode==='context'&&x.sig!==t.sig)?x.sig:'fuera de la ventana del grupo')+')').join('; ')));
+const detail=el('ul',null,'log');
+for(const ticket of records)detail.append(el('li',ticket.id+' · '+reason(ticket,g)));
+d.append(detail);
 if(g.decision)d.append(el('p',g.decision==='confirmado'?'Confirmado solo en la demo.':'Descartado; no se ha tomado ninguna acción.'));
-else {const a=el('div',null,'actions');for(const [label,value] of [['Confirmar grupo','confirmado'],['Descartar grupo','descartado']]){const btn=el('button',label,value==='descartado'?'secondary':'');btn.type='button';btn.addEventListener('click',()=>{if(g.decision)return;g.decision=value;audit.push('Grupo '+value+': '+g.batch.map(x=>x.id).join(', ')+' ('+(g.mode==='context'?'contexto':'regla simple')+').');render();$('status').focus();});a.append(btn);}d.append(a);}container.append(d);}
+else {const a=el('div',null,'actions');for(const [label,value] of [['Confirmar grupo','confirmado'],['Descartar grupo','descartado']]){const btn=el('button',label,value==='descartado'?'secondary':'');btn.type='button';btn.addEventListener('click',()=>{if(g.decision)return;g.decision=value;decisions.set(g.decisionKey,value);audit.push('Grupo '+value+': '+g.batch.map(x=>x.id).join(', ')+' ('+(g.mode==='context'?'contexto':'regla simple')+').');render();$('status').focus();});a.append(btn);}d.append(a);}container.append(d);}
 $('audit').replaceChildren();for(const x of (audit.length?audit:['Todavía no hay decisiones.']))$('audit').append(el('li',x));
 }
 $('status').tabIndex=-1;
-$('scenario').addEventListener('change',load);for(const id of ['mode','window','min'])$(id).addEventListener('change',clearResults);
+$('scenario').addEventListener('change',load);for(const id of ['mode','window','min'])$(id).addEventListener('change',analyze);
 $('analyze').addEventListener('click',analyze);
 for(const button of document.querySelectorAll('[data-pick]'))button.addEventListener('click',()=>{
  if($('mode').value!==button.dataset.pick){$('mode').value=button.dataset.pick;analyze();}
  $('status').focus();
 });
-$('reset').addEventListener('click',()=>{audit=[];$('scenario').value='vpn';$('mode').value='context';$('window').value='10';$('min').value='3';load();});
+$('reset').addEventListener('click',()=>{audit=[];decisions.clear();$('scenario').value='vpn';$('mode').value='context';$('window').value='10';$('min').value='3';load();});
 load();

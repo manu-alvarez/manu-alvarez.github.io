@@ -6,18 +6,71 @@ const cases={
  printer:{lines:[['Usuario','No sale nada por la impresora de la oficina desde mi equipo.'],['Helpdesk','¿Ves trabajos pendientes en la cola?'],['Usuario','Sí, tengo dos trabajos pendientes. No sé si les pasa a otros.']],title:'Trabajos pendientes en impresora de red',steps:'El usuario ve dos trabajos en espera. No está confirmado si afecta a más equipos.',missing:'Comprobar si otro equipo puede imprimir.',route:'Soporte de puesto'}
 };
 const $=id=>document.getElementById(id);
-let state='idle',tickets=[];
+let state='idle',tickets=[], notesDraft=false;
+const example='Desde esta mañana no puedo entrar en la VPN; reinicié y sigue igual';
+function draftNotes(text){
+  const evidence=[];
+  const services=[
+    {label:'VPN',pattern:/\bVPN\b/iu,route:'Redes L2'},
+    {label:'Correo',pattern:/\b(?:Outlook|correo|webmail)\b/iu,route:'Mensajería L2'},
+    {label:'Impresión',pattern:/\bimpresora\b/iu,route:'Soporte de puesto'}
+  ];
+  const hits=services.flatMap(service=>{
+    const literal=text.match(service.pattern)?.[0];
+    return literal?[{...service,literal}]:[];
+  });
+  hits.forEach(hit=>evidence.push('Servicio mencionado: «'+hit.literal+'»'));
+  const sites=[...text.matchAll(/(?:^|[.;\n])\s*sede(?: confirmada)?[ \t]*:[ \t]*(Norte|Centro|Madrid|Barcelona|Zaragoza|Sevilla)[ \t]*(?=$|[.;\n])/giu)];
+  const site=sites.length===1?sites[0][1]:'';
+  if(site)evidence.push('Sede indicada: «'+site+'»');
+  const symptom=text.match(/(?:^|[;,.!?]\s*|(?:esta mañana|ayer)\s+)(no puedo entrar(?: en la VPN)?|no conecta|no sincroniza|no puedo imprimir)(?=$|[;,.!?\s])/iu)?.[1];
+  if(symptom)evidence.push('Síntoma: «'+symptom+'»');
+  const checked=text.match(/(?:^|[;,.!]\s*)\s*((?:sí,?\s+)?(?:yo\s+)?reinicié)(?=\s|[;,.!]|$)/iu)?.[1];
+  if(checked)evidence.push('Comprobación: «'+checked+'»');
+  const time=text.match(/^desde (?:esta mañana|ayer)\b/iu)?.[0];
+  if(time)evidence.push('Inicio indicado: «'+time+'»');
+  const scope=text.match(/(?:^|[;,.!]\s*)\s*(solo me afecta a mí|también afecta a mis compañeros)(?=$|[;,.!])/iu)?.[1];
+  const code=text.match(/\bcódigo de error[ \t]*:[ \t]*([A-Z]+[0-9][A-Z0-9-]*|[0-9]{3,})\b/iu)?.[1];
+  if(scope)evidence.push('Alcance indicado: «'+scope+'»');
+  if(code)evidence.push('Código de error: «'+code+'»');
+  return {
+    title:hits.length===1?'Revisar incidencia: '+hits[0].label:'Incidencia por clasificar',
+    steps:text, site, evidence, route:hits.length===1?hits[0].route:'Soporte de puesto',
+    missing:[!site&&'Sede',!scope&&'Alcance',!code&&'Código de error, si aparece'].filter(Boolean).join(' · ')
+  };
+}
 function phase(i){[...$('flow').children].forEach((el,k)=>{el.classList.toggle('current',k===i);if(k===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});}
 function log(text){const item=document.createElement('li');item.textContent=text;$('log').append(item);}
 function notice(text,kind='empty'){$('status').className=kind;$('status').textContent=text;}
 function idle(text){state='idle';phase(0);$('ticket').hidden=true;$('fields').disabled=false;$('approve').checked=false;$('save').disabled=true;$('discard').disabled=false;notice(text);}
-function renderCall(){const node=$('call');node.replaceChildren();for(const [who,msg] of cases[$('case').value].lines){const p=document.createElement('p');p.className=who==='Helpdesk'?'utterance agent':'utterance';const b=document.createElement('b');b.textContent=who==='Helpdesk'?'Soporte':who;const bubble=document.createElement('span');bubble.textContent=msg;p.append(b,bubble);node.append(p);}}
-function drawQueue(){const q=$('queue');q.replaceChildren();$('count').textContent='· '+tickets.length;q.className=tickets.length?'':'empty';if(!tickets.length){q.textContent='Ningún ticket guardado.';return;}for(const x of [...tickets].reverse()){const row=document.createElement('details');const sum=document.createElement('summary');sum.className='tag';sum.textContent=x.id+' · '+x.title;const p=document.createElement('p');p.textContent=x.route+'\n'+x.steps+(x.missing?'\nPendiente: '+x.missing:'');row.append(sum,p);q.append(row);}}
+function renderCall(){const node=$('call');node.replaceChildren();const notes=$('case').value==='notes';node.hidden=notes;$('notes-panel').hidden=!notes;$('generate').disabled=notes&&!$('notes').value.trim();if(notes)return;for(const [who,msg] of cases[$('case').value].lines){const p=document.createElement('p');p.className=who==='Helpdesk'?'utterance agent':'utterance';const b=document.createElement('b');b.textContent=who==='Helpdesk'?'Soporte':who;const bubble=document.createElement('span');bubble.textContent=msg;p.append(b,bubble);node.append(p);}}
+function drawQueue(){const q=$('queue');q.replaceChildren();$('count').textContent='· '+tickets.length;q.className=tickets.length?'':'empty';if(!tickets.length){q.textContent='Ningún ticket guardado.';return;}for(const x of [...tickets].reverse()){const row=document.createElement('details');const sum=document.createElement('summary');sum.className='tag';sum.textContent=x.id+' · '+x.title+(x.incomplete?' · Incompleto'+(!x.site?' · Falta sede':''):'');const p=document.createElement('p');p.textContent=x.route+(x.site?' · Sede: '+x.site:'')+'\n'+x.steps+(x.missing?'\nPendiente: '+x.missing:'');row.append(sum,p);q.append(row);}}
 $('case').addEventListener('change',()=>{if(state==='review')log('Borrador anterior descartado al cambiar de caso.');renderCall();idle('Caso cargado. Genera un borrador para revisarlo.');});
-$('generate').addEventListener('click',()=>{if(state==='review')return;const c=cases[$('case').value];for(const [id,value] of [['subject',c.title],['steps',c.steps],['missing',c.missing],['route',c.route]])$(id).value=value;$('ticket').hidden=false;$('fields').disabled=false;$('approve').checked=false;$('save').disabled=true;$('discard').disabled=false;state='review';phase(1);notice('Dato pendiente: '+c.missing,'notice');log('Borrador generado. Todavía no se ha guardado ningún ticket de este caso.');$('subject').focus();});
+$('notes').addEventListener('input',()=>{
+ $('generate').disabled=!$('notes').value.trim();
+ if(state==='review')idle('Las notas han cambiado. Genera un borrador nuevo antes de aprobar.');
+});
+$('example').addEventListener('click',()=>{$('notes').value=example;$('notes').dispatchEvent(new Event('input',{bubbles:true}));$('notes').focus();});
+function setEvidence(c){
+ $('notes-evidence').hidden=$('site-field').hidden=$('title-hint').hidden=$('route-hint').hidden=!notesDraft;
+ $('site').value=c.site||'';
+ $('evidence').replaceChildren();
+ if(notesDraft) for(const entry of c.evidence.length?c.evidence:['No se han extraído datos con certeza. Revisa las notas originales.']){
+   const li=document.createElement('li');li.textContent=entry;$('evidence').append(li);
+ }
+}
+$('generate').addEventListener('click',()=>{if(state==='review')return;notesDraft=$('case').value==='notes';const text=$('notes').value.trim();if(notesDraft&&!text)return;const c=notesDraft?draftNotes(text):cases[$('case').value];setEvidence(c);for(const [id,value] of [['subject',c.title],['steps',c.steps],['missing',c.missing],['route',c.route]])$(id).value=value;$('ticket').hidden=false;$('fields').disabled=false;$('approve').checked=false;$('save').disabled=true;$('discard').disabled=false;state='review';phase(1);notice(c.missing?'Por confirmar: '+c.missing:'Revisa los datos antes de guardar.','notice');log('Borrador generado. Todavía no se ha guardado ningún ticket de este caso.');$('subject').focus();});
 $('approve').addEventListener('change',()=>{$('save').disabled=state!=='review'||!$('approve').checked;});
 $('fields').addEventListener('input',e=>{if(e.target.id!=='approve'&&state==='review'){$('approve').checked=false;$('save').disabled=true;}});
-$('ticket').addEventListener('submit',e=>{e.preventDefault();if(state!=='review'||!$('approve').checked)return;const title=$('subject').value.trim(),steps=$('steps').value.trim();if(!title||!steps){notice('Completa el título y el resumen antes de guardar.','notice');return;}const id='DEMO-'+String(tickets.length+1).padStart(3,'0');state='saved';tickets.push({id,title,steps,missing:$('missing').value.trim(),route:$('route').value});$('save').disabled=true;$('fields').disabled=true;$('discard').disabled=true;drawQueue();phase(2);notice(id+' guardado en la cola de pruebas.','notice ok');log('Aprobación registrada. Se ha guardado '+id+'.');if(matchMedia('(max-width: 720px)').matches)$('queue-title').focus();});
+$('ticket').addEventListener('submit',e=>{e.preventDefault();if(state!=='review'||!$('approve').checked)return;const title=$('subject').value.trim(),steps=$('steps').value.trim();if(!title||!steps){notice('Completa el título y el resumen antes de guardar.','notice');return;}const id='DEMO-'+String(tickets.length+1).padStart(3,'0');const site=notesDraft?$('site').value.trim():'';
+const pending=$('missing').value.trim().split(' · ').filter(Boolean);
+if(notesDraft){
+ const siteIndex=pending.findIndex(x=>x.toLowerCase()==='sede');
+ if(site&&siteIndex!==-1)pending.splice(siteIndex,1);
+ if(!site&&siteIndex===-1)pending.unshift('Sede');
+}
+const missing=pending.join(' · ');
+state='saved';tickets.push({id,title,steps,site,missing,incomplete:notesDraft&&Boolean(missing),route:$('route').value});$('save').disabled=true;$('fields').disabled=true;$('discard').disabled=true;drawQueue();phase(2);notice(id+' guardado en la cola de pruebas.','notice ok');log('Aprobación registrada. Se ha guardado '+id+'.');if(matchMedia('(max-width: 720px)').matches)$('queue-title').focus();});
 $('discard').addEventListener('click',()=>{if(state==='review'){idle('Borrador descartado. No se ha guardado ningún ticket de este caso.');log('Borrador descartado sin guardar.');}});
-$('reset').addEventListener('click',()=>{tickets=[];$('case').value='vpn';$('log').replaceChildren();renderCall();drawQueue();idle('Todavía no hay borrador. Genera uno para empezar.');log('Demo iniciada. No hay conexión a sistemas reales.');});
+$('reset').addEventListener('click',()=>{tickets=[];$('case').value='vpn';$('notes').value='';$('log').replaceChildren();renderCall();drawQueue();idle('Todavía no hay borrador. Genera uno para empezar.');log('Demo iniciada. No hay conexión a sistemas reales.');});
 renderCall();drawQueue();log('Demo iniciada. No hay conexión a sistemas reales.');
