@@ -30,30 +30,68 @@
  }
  const Audio=window.AudioContext||window.webkitAudioContext;
  if(!Audio||!sound)return;
- let active=false,ctx;
- sound.hidden=false;
- sound.addEventListener('click',async()=>{
-  if(active){active=false;sound.setAttribute('aria-pressed','false');sound.querySelector('span').textContent='· No';return;}
-  sound.disabled=true;
-  try{
-   ctx||=new Audio();
-   if(ctx.state!=='running')await ctx.resume();
-   active=ctx.state==='running';
-  }catch{active=false;}
-  finally{sound.setAttribute('aria-pressed',String(active));sound.querySelector('span').textContent=active?'· Sí':'· No';sound.disabled=false;}
- });
- document.addEventListener('suite-feedback',ev=>{
+ const key='suite-soporte-sound-v1';
+ let active=false,ctx,resuming=false,lastCue=-Infinity;
+ try{active=sessionStorage.getItem(key)==='on';}catch{}
+ function update(){
+  sound.setAttribute('aria-pressed',String(active));
+  sound.querySelector('span').textContent=active?'· Sí':'· No';
+ }
+ function saveSetting(){
+  try{sessionStorage.setItem(key,active?'on':'off');}catch{}
+  update();
+ }
+ sound.hidden=false;update();
+ function play(kind){
   if(!active||ctx?.state!=='running')return;
+  const now=performance.now();
+  // One sound per gesture (e.g. select click + change, or submit + saved).
+  if(now-lastCue<105)return;
+  lastCue=now;
   try{
    const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
-   osc.frequency.setValueAtTime(ev.detail==='decision'?610:490,t);
-   osc.frequency.exponentialRampToValueAtTime(ev.detail==='decision'?480:360,t+.08);
+   const note={
+    tap:[680,520,.065,.09],select:[760,565,.075,.08],enable:[620,835,.10,.10],
+    save:[530,740,.12,.10],decision:[625,465,.12,.10]
+   }[kind]||[680,520,.065,.09];
+   const [start,end,duration,volume]=note;
+   osc.type='sine';
+   osc.frequency.setValueAtTime(start,t);
+   osc.frequency.exponentialRampToValueAtTime(end,t+duration*.75);
    gain.gain.setValueAtTime(.0001,t);
-   gain.gain.exponentialRampToValueAtTime(.032,t+.012);
-   gain.gain.exponentialRampToValueAtTime(.0001,t+.12);
+   gain.gain.exponentialRampToValueAtTime(volume,t+.008);
+   gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
    osc.connect(gain);gain.connect(ctx.destination);
    osc.addEventListener('ended',()=>{osc.disconnect();gain.disconnect();},{once:true});
-   osc.start(t);osc.stop(t+.13);
-  }catch{/* Audio is independent of the operation. */}
+   osc.start(t);osc.stop(t+duration+.01);
+  }catch{/* Audio does not block the operation. */}
+ }
+ async function playFromGesture(kind){
+  if(!active||resuming)return;
+  if(ctx?.state==='running'){play(kind);return;}
+  resuming=true;
+  try{
+   // Instantiate/resume only when the user has interacted with this page.
+   if(!ctx||ctx.state==='closed')ctx=new Audio();
+   if(ctx.state!=='running')await ctx.resume();
+   play(kind);
+  }catch{/* Safari may suspend audio again; retry on the next gesture. */}
+  finally{resuming=false;}
+ }
+ sound.addEventListener('click',()=>{
+  active=!active;saveSetting();
+  if(active){lastCue=-Infinity;void playFromGesture('enable');}
+ });
+ document.addEventListener('click',e=>{
+  if(!e.isTrusted)return;
+  const el=e.target.closest?.('button, summary, select, input[type="checkbox"]');
+  if(!el||el===sound||el.matches(':disabled,[aria-disabled="true"]'))return;
+  void playFromGesture(el.matches('select')?'select':'tap');
+ });
+ document.addEventListener('change',e=>{
+  if(e.target.matches?.('select')&&!e.target.disabled)void playFromGesture('select');
+ });
+ document.addEventListener('suite-feedback',ev=>{
+  if(ev.detail==='save'||ev.detail==='decision')void playFromGesture(ev.detail);
  });
 })();
