@@ -7,6 +7,35 @@ const cases={
 };
 const $=id=>document.getElementById(id);
 let state='idle',tickets=[], notesDraft=false;
+const suggestedChecks={vpn:'Pide el código exacto del error de la VPN.',mail:'Confirma desde qué hora no sincroniza Outlook.',printer:'Comprueba si otro puesto de prueba puede imprimir.'};
+let aiRevision=0;
+function resetAi(show=false){
+ aiRevision++;
+ $('ai-panel').hidden=!show;
+ $('ai-check').disabled=false;
+ $('ai-result').hidden=true;
+ $('ai-result').textContent='';
+}
+$('ai-check').addEventListener('click',async()=>{
+ const preset=$('case').value;
+ if(!Object.hasOwn(suggestedChecks,preset)||state!=='review')return;
+ const revision=++aiRevision;
+ $('ai-check').disabled=true;
+ const status=$('ai-result');status.hidden=false;status.textContent='Buscando una comprobación…';
+ let result={source:'rules',suggestion:suggestedChecks[preset]};
+ try{
+   const url=new URL('https://suite-soporte-ia.manuelalvarezdianez.workers.dev/v1/suggest');
+   url.searchParams.set('case',preset);
+   const response=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(10000),redirect:'error'});
+   if(response.ok){
+     const data=await response.json();
+     if(data&&typeof data.suggestion==='string'&&data.suggestion.length<=180&&['cloudflare-ai','openrouter-free','rules'].includes(data.source))result=data;
+   }
+ }catch{}
+ if(revision!==aiRevision)return;
+ status.textContent=(result.source==='rules'?'Sugerencia por reglas: ':'Sugerencia de IA: ')+result.suggestion;
+ $('ai-check').disabled=false;
+});
 const example='Desde esta mañana no puedo entrar en la VPN; reinicié y sigue igual';
 function draftNotes(text){
   const evidence=[];
@@ -42,7 +71,7 @@ function draftNotes(text){
 function phase(i){[...$('flow').children].forEach((el,k)=>{el.classList.toggle('current',k===i);if(k===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});}
 function log(text){const item=document.createElement('li');item.textContent=text;$('log').append(item);}
 function notice(text,kind='empty'){$('status').className=kind;$('status').textContent=text;}
-function idle(text){state='idle';phase(0);$('ticket').hidden=true;$('fields').disabled=false;$('approve').checked=false;$('save').disabled=true;$('discard').disabled=false;notice(text);}
+function idle(text){resetAi();state='idle';phase(0);$('ticket').hidden=true;$('fields').disabled=false;$('approve').checked=false;$('save').disabled=true;$('discard').disabled=false;notice(text);}
 function renderCall(){const node=$('call');node.replaceChildren();const notes=$('case').value==='notes';node.hidden=notes;$('notes-panel').hidden=!notes;$('generate').disabled=notes&&!$('notes').value.trim();if(notes)return;for(const [who,msg] of cases[$('case').value].lines){const p=document.createElement('p');p.className=who==='Helpdesk'?'utterance agent':'utterance';const b=document.createElement('b');b.textContent=who==='Helpdesk'?'Soporte':who;const bubble=document.createElement('span');bubble.textContent=msg;p.append(b,bubble);node.append(p);}}
 function handoffForm(ticket){
  const form=document.createElement('form');form.className='fields';
@@ -95,7 +124,7 @@ function setEvidence(c){
    const li=document.createElement('li');li.textContent=entry;$('evidence').append(li);
  }
 }
-$('generate').addEventListener('click',()=>{if(state==='review')return;notesDraft=$('case').value==='notes';const text=$('notes').value.trim();if(notesDraft&&!text)return;const c=notesDraft?draftNotes(text):cases[$('case').value];setEvidence(c);for(const [id,value] of [['subject',c.title],['steps',c.steps],['missing',c.missing],['route',c.route]])$(id).value=value;$('ticket').hidden=false;$('fields').disabled=false;$('approve').checked=false;$('save').disabled=true;$('discard').disabled=false;state='review';phase(1);notice(c.missing?'Por confirmar: '+c.missing:'Revisa los datos antes de guardar.','notice');log('Borrador generado. Todavía no se ha guardado ningún ticket de este caso.');$('subject').focus();});
+$('generate').addEventListener('click',()=>{if(state==='review')return;notesDraft=$('case').value==='notes';const text=$('notes').value.trim();if(notesDraft&&!text)return;const c=notesDraft?draftNotes(text):cases[$('case').value];setEvidence(c);resetAi(!notesDraft);for(const [id,value] of [['subject',c.title],['steps',c.steps],['missing',c.missing],['route',c.route]])$(id).value=value;$('ticket').hidden=false;$('fields').disabled=false;$('approve').checked=false;$('save').disabled=true;$('discard').disabled=false;state='review';phase(1);notice(c.missing?'Por confirmar: '+c.missing:'Revisa los datos antes de guardar.','notice');log('Borrador generado. Todavía no se ha guardado ningún ticket de este caso.');$('subject').focus();});
 $('approve').addEventListener('change',()=>{$('save').disabled=state!=='review'||!$('approve').checked;});
 $('fields').addEventListener('input',e=>{if(e.target.id!=='approve'&&state==='review'){$('approve').checked=false;$('save').disabled=true;}});
 $('ticket').addEventListener('submit',e=>{e.preventDefault();if(state!=='review'||!$('approve').checked)return;const title=$('subject').value.trim(),steps=$('steps').value.trim();if(!title||!steps){notice('Completa el título y el resumen antes de guardar.','notice');return;}const id='DEMO-'+String(tickets.length+1).padStart(3,'0');const site=notesDraft?$('site').value.trim():'';
@@ -106,7 +135,7 @@ if(notesDraft){
  if(!site&&siteIndex===-1)pending.unshift('Sede');
 }
 const missing=pending.join(' · ');
-state='saved';tickets.push({id,handoffId:crypto.randomUUID(),preset:$('case').value,title,steps,site,missing,incomplete:notesDraft&&Boolean(missing),route:$('route').value});$('save').disabled=true;$('fields').disabled=true;$('discard').disabled=true;drawQueue();phase(2);notice(id+' guardado en la cola de pruebas.','notice ok');log('Aprobación registrada. Se ha guardado '+id+'.');if(matchMedia('(max-width: 720px)').matches)$('queue-title').focus();});
+resetAi();state='saved';tickets.push({id,handoffId:crypto.randomUUID(),preset:$('case').value,title,steps,site,missing,incomplete:notesDraft&&Boolean(missing),route:$('route').value});$('save').disabled=true;$('fields').disabled=true;$('discard').disabled=true;drawQueue();phase(2);notice(id+' guardado en la cola de pruebas.','notice ok');log('Aprobación registrada. Se ha guardado '+id+'.');if(matchMedia('(max-width: 720px)').matches)$('queue-title').focus();});
 $('discard').addEventListener('click',()=>{if(state==='review'){idle('Borrador descartado. No se ha guardado ningún ticket de este caso.');log('Borrador descartado sin guardar.');}});
 $('reset').addEventListener('click',()=>{tickets=[];$('case').value='vpn';$('notes').value='';$('log').replaceChildren();renderCall();drawQueue();idle('Todavía no hay borrador. Genera uno para empezar.');log('Demo iniciada. No hay conexión a sistemas reales.');});
 renderCall();drawQueue();log('Demo iniciada. No hay conexión a sistemas reales.');
