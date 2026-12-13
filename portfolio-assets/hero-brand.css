@@ -1,0 +1,20 @@
+/* Portfolio landing only. Keep the hero content and navigation unchanged. */
+#inicio > div:first-child {
+  opacity: 1;
+  background-image:
+    linear-gradient(90deg, #060b18 4%, #060b18 30%, rgb(6 11 24 / 58%) 67%, rgb(6 11 24 / 28%) 100%),
+    linear-gradient(0deg, #060b18 0%, transparent 36%, transparent 72%, rgb(6 11 24 / 58%) 100%),
+    url("./hero-brand.webp") !important;
+  background-position: center, center, right center !important;
+  background-size: cover, cover, auto 100% !important;
+  background-repeat: no-repeat !important;
+}
+
+@media (max-width: 767px) {
+  #inicio > div:first-child {
+    background-image:
+      radial-gradient(ellipse at 92% 18%, rgb(34 211 238 / 12%), transparent 32%),
+      radial-gradient(ellipse at 82% 74%, rgb(167 139 250 / 13%), transparent 43%) !important;
+    background-size: cover !important;
+  }
+}
