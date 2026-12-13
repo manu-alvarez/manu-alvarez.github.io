@@ -32,11 +32,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/portfolio-assets/portfolio-texto-v2.js"></script>
+    <script type="module" crossorigin src="/portfolio-assets/portfolio-inicio-compacto-v1.js"></script>
     <link rel="stylesheet" crossorigin href="/portfolio-assets/index-qNlvDJ1F.css">
     <link rel="preload" as="image" type="image/webp" href="/portfolio-assets/hero-manuelalvarez-dev.webp">
     <link rel="stylesheet" href="/portfolio-assets/hero-banner-v1.css">
     <meta name="portfolio-contact-endpoint" content="https://api.staticforms.dev/submit/sf_5cb372b3c040f66346a03822">
+    <style>
+      .home-projects{padding-block:clamp(3rem,7vw,5.5rem)}
+      .home-app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+      .home-app-link{display:block;min-width:0;padding:1rem;border:1px solid #26354e;border-radius:1rem;background:#0e192c;color:#e2e8f0;text-decoration:none}
+      .home-app-link:hover,.home-app-link:focus-visible{border-color:#67e8f9}
+      .home-app-link:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
+      .home-app-title{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-weight:700}
+      .home-app-title span{color:#67e8f9}
+      .home-app-link p{margin-top:.35rem;color:#bac7da;font-size:.875rem;line-height:1.45}
+      @media(min-width:1024px){.home-app-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+      @media(max-width:479px){.home-app-grid{grid-template-columns:1fr}.home-app-link{padding:.8rem .9rem}}
+    </style>
   </head>
   <body class="bg-[#060B18] text-[#F1F5F9] antialiased overflow-x-hidden selection:bg-cyan-500/30 selection:text-white">
     <div id="root"></div>
