@@ -112,8 +112,36 @@ el('p',g.batch.map(x=>x.id).join(', ')+' · '+g.batch[0].hour+'–'+g.batch.at(-
 const detail=el('ul',null,'log');
 for(const ticket of records)detail.append(el('li',ticket.id+' · '+reason(ticket,g)));
 d.append(detail);
-if(g.decision)d.append(el('p',g.decision==='confirmado'?'Confirmado solo en la demo.':'Descartado; no se ha tomado ninguna acción.'));
-else {const a=el('div',null,'actions');for(const [label,value] of [['Confirmar grupo','confirmado'],['Descartar grupo','descartado']]){const btn=el('button',label,value==='descartado'?'secondary':'');btn.type='button';btn.addEventListener('click',()=>{if(g.decision)return;g.decision=value;decisions.set(g.decisionKey,value);audit.push('Grupo '+value+': '+g.batch.map(x=>x.id).join(', ')+' ('+(g.mode==='context'?'contexto':'regla simple')+').');render();$('status').focus();});a.append(btn);}d.append(a);}container.append(d);}
+if(g.decision){
+ const {value,reason:reasonLabel}=g.decision;
+ d.append(el('p',value==='confirmado'?'Confirmado solo en la demo.':'Descartado · Motivo: '+reasonLabel+'.'));
+}else{
+ const choices={site:'Sede distinta',symptom:'Síntoma distinto',time:'Fuera de la ventana',evidence:'Datos insuficientes',other:'Otro motivo'};
+ const select=el('select');select.id='discard-'+t.id;select.setAttribute('aria-describedby',select.id+'-hint');
+ const blank=el('option','Selecciona un motivo');blank.value='';select.append(blank);
+ for(const [code,label] of Object.entries(choices)){const opt=el('option',label);opt.value=code;select.append(opt);}
+ const label=el('label','Motivo del descarte');label.htmlFor=select.id;
+ const hint=el('p','Solo necesario si descartas el grupo.','sub');hint.id=select.id+'-hint';hint.setAttribute('role','status');
+ select.addEventListener('change',()=>{select.removeAttribute('aria-invalid');hint.textContent='Solo necesario si descartas el grupo.';});
+ const a=el('div',null,'actions');
+ for(const [text,value] of [['Confirmar grupo','confirmado'],['Descartar grupo','descartado']]){
+   const btn=el('button',text,value==='descartado'?'secondary':'');btn.type='button';
+   btn.addEventListener('click',()=>{
+     if(g.decision)return;
+     const reasonLabel=value==='descartado'&&Object.hasOwn(choices,select.value)?choices[select.value]:null;
+     if(value==='descartado'&&!reasonLabel){
+       hint.textContent='Selecciona un motivo antes de descartar.';select.setAttribute('aria-invalid','true');select.focus();return;
+     }
+     g.decision={value,reason:reasonLabel};decisions.set(g.decisionKey,g.decision);
+     const time=new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());
+     audit.push(time+' · Grupo '+value+': '+g.batch.map(x=>x.id).join(', ')+' ('+(g.mode==='context'?'contexto':'regla simple')+').'+(reasonLabel?' Motivo: '+reasonLabel+'.':''));
+     render();$('status').focus();
+   });
+   a.append(btn);
+ }
+ d.append(label,select,hint,a);
+}
+container.append(d);}
 $('audit').replaceChildren();for(const x of (audit.length?audit:['Todavía no hay decisiones.']))$('audit').append(el('li',x));
 }
 $('empty-handoff').addEventListener('click',()=>{
