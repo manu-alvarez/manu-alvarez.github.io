@@ -1,3 +1,4 @@
+import { groundedAnswer } from './grounding.mjs';
 const cfg=globalThis.LOGISEARCH_BACKEND;
 let pending,session,loader;
 const fields={generate:'prompt',search:'query',image:'prompt'};
@@ -42,6 +43,7 @@ function beginSession(){
  return pending;
 }
 export async function gateway(action,payload){
+ if(action==='answer')return groundedAnswer(gateway,payload);
  if(!Object.hasOwn(fields,action)||typeof payload?.[fields[action]]!=='string')throw Error('Solicitud no válida.');
  const token=await beginSession();
  try{return await fetchJson('/'+action,payload,token);}catch(e){
