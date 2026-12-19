@@ -81,8 +81,36 @@ showKnowledge();render();
 
 // No API or operating-system tools: this executor only changes the synthetic case in memory.
 import {cases,createResolution} from './resolution.mjs';
-let run;
+const cloudURL='https://suite-soporte-resolucion.manuelalvarezdianez.workers.dev/v1/resolution';
+let run, cloudController;
+const cloudButton=$('#resolver-cloud'), cloudStatus=$('#resolver-cloud-status');
+cloudButton.addEventListener('click',async()=>{
+  cloudController?.abort();
+  const controller=cloudController=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),10000);
+  cloudButton.disabled=true;
+  cloudStatus.textContent='Consultando el caso ficticio…';
+  let message='IA no disponible. El laboratorio sigue funcionando con sus reglas.';
+  try {
+    const url=cloudURL+'?case='+encodeURIComponent(run.snapshot().id);
+    const res=await fetch(url,{signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
+    if(res.ok) {
+      const data=await res.json();
+      const provider=data.source==='openrouter'&&data.model==='nvidia/nemotron-3.5-super-vl:free'?'OpenRouter Free':
+        data.source==='cloudflare'&&data.model==='@cf/meta/llama-3.3-70b-instruct-fp8-fast'?'Cloudflare Workers AI':null;
+      if(provider&&['apply','observe'].includes(data.planId)) {
+        const advice=data.planId==='observe'?'recopilar más evidencias antes de aplicar cambios.':'probar el cambio dirigido y reversible del laboratorio.';
+        message=provider+(data.cached===true?' (recomendación guardada)':'')+': '+advice;
+      }
+    }
+  } catch { /* The simulator remains ready. */ }
+  finally {
+    clearTimeout(timer);
+    if(cloudController===controller){cloudButton.disabled=false;cloudStatus.textContent=message;}
+  }
+});
 function initResolution(){
+  cloudController?.abort();cloudController=undefined;cloudButton.disabled=false;cloudStatus.textContent='';
   run=createResolution($('#resolver-case').value,{failCheck:$('#resolver-fail').checked});
   drawResolution();
 }

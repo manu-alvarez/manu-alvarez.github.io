@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Demo de soporte IT: aprueba tickets en Línea Cero, contrasta patrones en Radar L2 y revisa los procedimientos.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://suite-soporte-resolucion.manuelalvarezdianez.workers.dev; base-uri 'none'; form-action 'none'">
 <title>Suite de Soporte · Estudio IA</title>
-<link rel="stylesheet" href="./studio.css?v=hub-1"><script type="module" src="./demo.mjs?v=resolver-1"></script>
+<link rel="stylesheet" href="./studio.css?v=hub-1"><script type="module" src="./demo.mjs?v=resolver-cloud-2"></script>
 </head>
 <body><a class="skip" href="#main">Saltar al contenido</a>
 <header><a class="brand" href="/">◆ Manuel Álvarez · Portfolio</a><span class="pill">Demo pública · datos ficticios</span></header>
 <main id="main">
 <section class="hero"><p class="kicker">PROYECTO DESTACADO / SOPORTE IT N1 → L2</p><h1>Suite de Soporte</h1>
 <p>De la primera llamada a la decisión de soporte. Prueba los dos niveles con el mismo caso.</p>
-<p><strong>Modo público:</strong> ejecuta cambios solo dentro de un simulador, con reglas y casos ficticios. No llama a IA ni transmite tickets. El <a href="https://github.com/manu-alvarez/suite-soporte/tree/main/pro">piloto privado</a> añade Ollama local y persistencia SQLite.</p></section>
+<p><strong>Modo público:</strong> ejecuta cambios solo dentro de un simulador, con reglas y casos ficticios. La consulta de IA es opcional: solo envía el identificador de uno de los dos casos de ejemplo, nunca tickets ni datos personales.</p></section>
 <section class="grid" aria-label="Abrir módulos completos">
 <article class="panel" id="entry-n1"><p class="kicker">01 / RECEPCIÓN Y TRIAJE</p><h2><a href="/apps/linea-cero/">Abrir Línea Cero</a></h2><p>Convierte una llamada ficticia en un ticket y revísalo antes de pasarlo a Radar.</p></article>
 <article class="panel"><p class="kicker">02 / INVESTIGACIÓN Y ESCALADO</p><h2><a href="/apps/radar-l2/">Abrir Radar L2</a></h2><p>Compara patrones y analiza el alcance de avisos repetidos.</p></article>
@@ -30,6 +30,7 @@
 <section class="panel"><p class="kicker">AUDITORÍA</p><h2>Cola aprobada <span class="pill" id="count">0</span></h2><p>El reloj del escenario es fijo. Cada cambio queda aquí hasta recargar, reiniciar o cerrar la pestaña.</p><div id="tickets"></div></section>
 <section class="panel" id="resolver"><p class="kicker">LABORATORIO · EJECUCIÓN SIMULADA</p><h2>Resolver una incidencia</h2>
 <p>El agente del laboratorio diagnostica y propone un cambio. Tú lo apruebas. Solo se puede cerrar con las comprobaciones en verde; si fallan, se revierte y escala.</p>
+<p><button id="resolver-cloud" class="alt" type="button">Pedir segunda opinión a la IA</button></p><p id="resolver-cloud-status" role="status"></p>
 <div class="fields"><label>Escenario <select id="resolver-case"><option value="vpn">Radar L2 · VPN de una sede</option><option value="print">Línea Cero N1 · Cola de impresión</option></select></label>
 <label class="review"><input type="checkbox" id="resolver-fail">Simular verificación fallida</label></div>
 <article class="card"><h3 id="resolver-title"></h3><p id="resolver-symptom"></p><p id="resolver-outcome" class="advice" tabindex="-1" aria-live="polite"></p>
