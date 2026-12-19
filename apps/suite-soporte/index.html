@@ -5,7 +5,7 @@
 <meta name="description" content="Demo de soporte IT: aprueba tickets en Línea Cero, contrasta patrones en Radar L2 y revisa los procedimientos.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Suite de Soporte · Estudio IA</title>
-<link rel="stylesheet" href="./studio.css?v=resolver-1"><script type="module" src="./demo.mjs?v=resolver-1"></script>
+<link rel="stylesheet" href="./studio.css?v=hub-1"><script type="module" src="./demo.mjs?v=resolver-1"></script>
 </head>
 <body><a class="skip" href="#main">Saltar al contenido</a>
 <header><a class="brand" href="/">◆ Manuel Álvarez · Portfolio</a><span class="pill">Demo pública · datos ficticios</span></header>
@@ -13,7 +13,11 @@
 <section class="hero"><p class="kicker">PROYECTO DESTACADO / SOPORTE IT N1 → L2</p><h1>Suite de Soporte</h1>
 <p>De la primera llamada a la decisión de soporte. Prueba los dos niveles con el mismo caso.</p>
 <p><strong>Modo público:</strong> ejecuta cambios solo dentro de un simulador, con reglas y casos ficticios. No llama a IA ni transmite tickets. El <a href="https://github.com/manu-alvarez/suite-soporte/tree/main/pro">piloto privado</a> añade Ollama local y persistencia SQLite.</p></section>
-<nav aria-label="Módulos"><a href="#linea">01 · Línea Cero</a><a href="#radar">02 · Radar L2</a><a href="#resolver">03 · Resolver incidencia</a><a href="#kb">04 · Procedimientos</a></nav>
+<section class="grid" aria-label="Abrir módulos completos">
+<article class="panel" id="entry-n1"><p class="kicker">01 / RECEPCIÓN Y TRIAJE</p><h2><a href="/apps/linea-cero/">Abrir Línea Cero</a></h2><p>Convierte una llamada ficticia en un ticket y revísalo antes de pasarlo a Radar.</p></article>
+<article class="panel"><p class="kicker">02 / INVESTIGACIÓN Y ESCALADO</p><h2><a href="/apps/radar-l2/">Abrir Radar L2</a></h2><p>Compara patrones y analiza el alcance de avisos repetidos.</p></article>
+</section>
+<nav aria-label="Recorrido de la demo integrada"><a href="#linea">01 · Línea Cero</a><a href="#radar">02 · Radar L2</a><a href="#resolver">03 · Resolver incidencia</a><a href="#kb">04 · Procedimientos</a></nav>
 <p id="status" role="status" aria-live="polite"></p>
 <div class="grid">
 <section class="panel" id="linea"><p class="kicker">NIVEL 01</p><h2>Línea Cero</h2>
