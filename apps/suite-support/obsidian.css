@@ -1,6 +1,6 @@
 /* Obsidian: shared presentation only. Existing demo controls and IDs remain. */
 :root{--surface-high:#151b2a;--surface-low:#0d121c;--hairline:#30394a;--subtle:#b9c5d8;--warn:#ffd583;--safe:#7be0b9;--focus:#ffe390}
-.linea-cero{--rgb:56,211,235;--hot:#54e2f5;--signature:#123040}
+.linea-cero{--rgb:52,245,225;--hot:#52fce9;--signature:#104342}
 .radar-l2{--rgb:177,151,250;--hot:#c5afff;--signature:#232041}
 body.linea-cero,body.radar-l2{
   background:radial-gradient(ellipse 75% 480px at 72% 0,rgba(var(--rgb),.105),transparent 90%),#080b12;

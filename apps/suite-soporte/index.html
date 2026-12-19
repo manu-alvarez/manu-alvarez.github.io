@@ -5,15 +5,15 @@
 <meta name="description" content="Demo de soporte IT: aprueba tickets en Línea Cero, contrasta patrones en Radar L2 y revisa los procedimientos.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Suite de Soporte · Estudio IA</title>
-<link rel="stylesheet" href="./studio.css"><script type="module" src="./demo.mjs"></script>
+<link rel="stylesheet" href="./studio.css?v=resolver-1"><script type="module" src="./demo.mjs?v=resolver-1"></script>
 </head>
 <body><a class="skip" href="#main">Saltar al contenido</a>
 <header><a class="brand" href="/">◆ Manuel Álvarez · Portfolio</a><span class="pill">Demo pública · datos ficticios</span></header>
 <main id="main">
 <section class="hero"><p class="kicker">PROYECTO DESTACADO / SOPORTE IT N1 → L2</p><h1>Suite de Soporte</h1>
 <p>De la primera llamada a la decisión de soporte. Prueba los dos niveles con el mismo caso.</p>
-<p><strong>Modo público:</strong> reglas y casos ficticios en esta pestaña. No llama a IA, no pide cuentas ni transmite tickets. El <a href="https://github.com/manu-alvarez/suite-soporte/tree/main/pro">piloto privado</a> añade Ollama local y persistencia SQLite.</p></section>
-<nav aria-label="Módulos"><a href="#linea">01 · Línea Cero</a><a href="#radar">02 · Radar L2</a><a href="#kb">03 · Procedimientos</a></nav>
+<p><strong>Modo público:</strong> ejecuta cambios solo dentro de un simulador, con reglas y casos ficticios. No llama a IA ni transmite tickets. El <a href="https://github.com/manu-alvarez/suite-soporte/tree/main/pro">piloto privado</a> añade Ollama local y persistencia SQLite.</p></section>
+<nav aria-label="Módulos"><a href="#linea">01 · Línea Cero</a><a href="#radar">02 · Radar L2</a><a href="#resolver">03 · Resolver incidencia</a><a href="#kb">04 · Procedimientos</a></nav>
 <p id="status" role="status" aria-live="polite"></p>
 <div class="grid">
 <section class="panel" id="linea"><p class="kicker">NIVEL 01</p><h2>Línea Cero</h2>
@@ -24,6 +24,13 @@
 <div id="patterns"></div><h3>Decisiones registradas</h3><div id="decisions"></div></section>
 </div>
 <section class="panel"><p class="kicker">AUDITORÍA</p><h2>Cola aprobada <span class="pill" id="count">0</span></h2><p>El reloj del escenario es fijo. Cada cambio queda aquí hasta recargar, reiniciar o cerrar la pestaña.</p><div id="tickets"></div></section>
+<section class="panel" id="resolver"><p class="kicker">LABORATORIO · EJECUCIÓN SIMULADA</p><h2>Resolver una incidencia</h2>
+<p>El agente del laboratorio diagnostica y propone un cambio. Tú lo apruebas. Solo se puede cerrar con las comprobaciones en verde; si fallan, se revierte y escala.</p>
+<div class="fields"><label>Escenario <select id="resolver-case"><option value="vpn">Radar L2 · VPN de una sede</option><option value="print">Línea Cero N1 · Cola de impresión</option></select></label>
+<label class="review"><input type="checkbox" id="resolver-fail">Simular verificación fallida</label></div>
+<article class="card"><h3 id="resolver-title"></h3><p id="resolver-symptom"></p><p id="resolver-outcome" class="advice" tabindex="-1" aria-live="polite"></p>
+<ol id="resolver-log"></ol><div class="actions" id="resolver-actions"></div></article>
+<button type="button" class="alt" id="resolver-reset">Reiniciar este caso</button></section>
 <section class="panel" id="kb"><p class="kicker">FUENTES</p><h2>Procedimientos</h2><label>Busca por servicio, síntoma o código <input type="search" id="query" placeholder="Ej. 809, Outlook, impresión" maxlength="120"></label><p id="kb-status" aria-live="polite"></p><div id="knowledge"></div></section>
 </main><footer><span>Demostración técnica · Sin datos de clientes</span><a href="https://github.com/manu-alvarez/suite-soporte">Código y documentación</a></footer>
 </body></html>

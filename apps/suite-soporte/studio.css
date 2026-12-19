@@ -14,3 +14,7 @@ button.alt{color:var(--accent);background:transparent;border-color:var(--line)}b
 .card{margin:.8rem 0;padding:.8rem;border:1px solid var(--line);border-radius:.65rem;overflow-wrap:anywhere}.card p{white-space:pre-wrap}.actions{display:flex;gap:.55rem;flex-wrap:wrap}.advice{color:var(--accent)}#status{min-height:1.5em;margin:.4rem 0}
 @media(max-width:740px){.grid{grid-template-columns:1fr}}@media(max-width:380px){.fields{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Línea Cero uses a brighter accent without changing Radar's palette. */
+#linea{--accent:#34f5e1;border-color:#227e79;box-shadow:inset 0 3px #30daca;background:linear-gradient(145deg,#102a31,var(--panel) 54%)}
+nav a[href="#linea"]{color:#51fbea;border-color:#227e79}
+#resolver-log:empty{display:none}#resolver-log li{margin-block:.45rem}

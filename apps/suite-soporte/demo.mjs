@@ -78,3 +78,36 @@ $('#query').addEventListener('input',showKnowledge);
 $('#restart').addEventListener('click',()=>{approved.clear();decisions.clear();visibleAdvice.clear();$('#query').value='';showKnowledge();render();say('Simulación reiniciada.');});
 $('#radar').tabIndex=-1;
 showKnowledge();render();
+
+// No API or operating-system tools: this executor only changes the synthetic case in memory.
+import {cases,createResolution} from './resolution.mjs';
+let run;
+function initResolution(){
+  run=createResolution($('#resolver-case').value,{failCheck:$('#resolver-fail').checked});
+  drawResolution();
+}
+function drawResolution(){
+  const view=run.snapshot();
+  $('#resolver-title').textContent=view.title;
+  $('#resolver-symptom').textContent=view.symptom;
+  const log=$('#resolver-log');
+  log.replaceChildren(...view.events.map(({action,text})=>{
+    const row=h('li');row.append(h('strong',action+': '),document.createTextNode(text));return row;
+  }));
+  const outcome={ready:'Listo para diagnosticar',awaiting_approval:'Pendiente de aprobación',awaiting_verification:'Pendiente de verificación',
+    closure_available:'Verificado · listo para cerrar',resolved:'Caso resuelto',escalated:'Escalado · cambio revertido'};
+  $('#resolver-outcome').textContent=outcome[view.state];
+  const actions=$('#resolver-actions');
+  const next={ready:['Diagnosticar caso',()=>run.diagnose()],awaiting_approval:['Aprobar cambio simulado',()=>run.execute({approved:true})],
+    awaiting_verification:['Verificar servicio',()=>run.verify()],closure_available:['Cerrar caso verificado',()=>run.close()]};
+  const action=next[view.state];
+  actions.replaceChildren();
+  if(action)actions.append(btn(action[0],()=>{action[1]();drawResolution();$('#resolver-outcome').focus();}));
+  if(view.events.length)actions.append(guideLink(view.source));
+}
+for(const opt of $('#resolver-case').options)if(!cases.includes(opt.value))throw new Error('Caso de laboratorio inválido.');
+$('#resolver-case').addEventListener('change',initResolution);
+$('#resolver-fail').addEventListener('change',initResolution);
+$('#resolver-reset').addEventListener('click',initResolution);
+$('#restart').addEventListener('click',()=>{$('#resolver-case').value='vpn';$('#resolver-fail').checked=false;initResolution();});
+initResolution();
