@@ -1,0 +1,14 @@
+PROTOCOLO INTERNO DE LA SUITE DE SOPORTE · v1
+19 de diciembre de 2026. Procedimientos propios del piloto, no instrucciones de un proveedor.
+
+ALCANCE
+N1: registra servicio, sede, síntoma y hora. No pidas contraseñas ni códigos MFA.
+Comprueba con otro puesto o buzón autorizado; no reutilices una sesión ajena.
+L2: comprueba que los puestos son distintos, identifica el intervalo y contrasta
+el caso con un puesto de control. Si no hay evidencia independiente, conserva
+la hipótesis como no confirmada. Que dos tickets coincidan no prueba una causa.
+
+CAMBIOS
+Consulta el registro aprobado de despliegues y cambios en la ventana observada.
+Distingue coincidencia temporal de causa confirmada. Anota qué evidencia falta
+y qué comprobación hará el responsable. No apliques cambios desde el copiloto.
