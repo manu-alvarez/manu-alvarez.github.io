@@ -4,6 +4,8 @@ Técnico en Sistemas Microinformáticos y Redes. Trabajo con Windows, Linux y re
 
 ## Proyectos públicos
 
+La portada muestra la Suite de Soporte como un único caso práctico y permite abrir sus tres etapas. El [catálogo completo](https://manuelalvarez.dev/apps/) conserva las fichas individuales y ordena A–Z las aplicaciones disponibles y los repositorios sin demo, cada uno en su sección.
+
 | Área | Proyecto | Qué encontrarás |
 | --- | --- | --- |
 | Soporte IT | [Suite de Soporte](https://manuelalvarez.dev/apps/suite-soporte/) · [Código](https://github.com/manu-alvarez/suite-soporte) | Tres módulos conectados: triaje, correlación y Resolución IA. Permite recorrer un caso VPN ficticio hasta la aprobación, verificación y cierre. |
