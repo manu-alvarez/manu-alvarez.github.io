@@ -244,3 +244,6 @@ body.linea-cero,body.radar-l2{
 .radar-l2 .comparison-insight{background:#281a30;border-color:#844678;color:#ffe3fa}
 .radar-l2 .comparison-insight::before{color:var(--hot)}
 @media(forced-colors:active){:is(.linea-cero,.radar-l2) .hero p.product-name{color:CanvasText;text-shadow:none}}
+
+.tabs{flex-wrap:wrap}
+@media(max-width:460px){.tabs a{padding-inline:.48rem}}

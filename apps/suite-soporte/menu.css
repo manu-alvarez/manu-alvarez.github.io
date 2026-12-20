@@ -1,0 +1,44 @@
+:root{--accent:#84b6ff;--bg:#060a16;--panel:#10192a;--line:#364565;--muted:#c0cde3;--ink:#071124}
+body{background:radial-gradient(ellipse at 68% 0%,#132756,transparent 58rem),var(--bg)}
+.suite-bar{background:#080e1ded}
+.brand{color:#c6dbff}.skip{z-index:3}
+.suite-home{background:radial-gradient(ellipse at 34% -4%,#193da4 0,#0a1a46 35rem,transparent 58rem),var(--bg)}
+.suite-home .suite-bar{border-bottom-color:#487aff}
+.suite-home main{padding-block:clamp(2rem,7vw,5.25rem) 2rem}
+.menu-intro{margin-bottom:clamp(1.25rem,3vw,2rem)}
+.menu-intro .kicker{color:#b4d2ff;margin:0;display:flex;align-items:center;gap:.55rem}
+.menu-intro .kicker::before{content:"";width:.47rem;height:.47rem;border-radius:50%;background:#76abff;box-shadow:0 0 12px 3px #3278ff}
+.menu-intro h1{font-size:clamp(2.1rem,7vw,4.7rem);line-height:1.04;letter-spacing:-.055em;margin:.2em 0}
+.menu-intro h1 span{color:#639aff;text-shadow:0 0 24px #2476ff97}
+.menu-intro>p:last-child{font-size:1.05rem;margin-bottom:0}
+.module-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.module-entry{--tone:#85b4ff;--rgb:71,141,255;position:relative;display:grid;align-content:center;gap:.22rem;min-height:8.3rem;padding:1.14rem 2.4rem 1.14rem 1.1rem;border:1px solid rgba(var(--rgb),.53);border-radius:.95rem;background:linear-gradient(140deg,rgba(var(--rgb),.14),#0b1325 88%);color:#eaf1ff;text-decoration:none;box-shadow:inset 0 2px var(--tone)}
+.module-entry:hover{background:linear-gradient(140deg,rgba(var(--rgb),.26),#101a31 88%)}
+.module-n1{--tone:#3dffe4;--rgb:50,255,219}.module-l2{--tone:#ff73ee;--rgb:255,70,230}.module-res{--tone:#ffd058;--rgb:255,176,34}
+.module-entry strong{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.15;letter-spacing:-.035em}
+.module-entry>span:not(.module-code,.module-arrow){font-size:.92rem;color:#c2cee3}
+.module-code{color:var(--tone);font:730 .67rem/1.45 ui-monospace,monospace;letter-spacing:.085em}
+.module-arrow{position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--tone);font-size:1.15rem}
+.suite-nav,.suite-bottom nav{margin:0;gap:.45rem}
+.suite-nav a,.suite-bottom a{min-height:44px;display:inline-flex;align-items:center}
+.suite-nav [aria-current]{background:#163665;border-color:#76aaff;color:#e3efff}
+.suite-nav{margin-bottom:1rem}
+.suite-bottom a{padding:.3rem .6rem;border-color:transparent;text-decoration:underline}
+.suite-resolution{--accent:#ffd05c;--panel:#1a1725;--line:#66543c;--ink:#221506;background:radial-gradient(ellipse at 60% 0%,#4a2d12 0,transparent 51rem),#090a13}
+.suite-resolution .suite-bar{border-bottom-color:#955f25}
+.suite-resolution .suite-nav [aria-current]{background:#4b3218;border-color:#efb94d;color:#fff0bf}
+.suite-resolution #resolver{max-width:54rem;margin-inline:auto;border-color:#b98232;background:linear-gradient(145deg,#2c211c,transparent 70%),var(--panel);box-shadow:inset 0 3px #ffc543,0 0 27px #ff9a2123}
+.suite-resolution #resolver h1 span{color:#ffd05c}
+.suite-resolution #resolver-cloud{border-color:#a47532;color:#ffe29a}
+.suite-resolution #resolver-cloud:hover:not(:disabled){background:#432e1a}
+.suite-resolution :focus-visible{outline-color:#fff9e8}
+.suite-resolution h1,.suite-knowledge h1,.suite-guided h1{font-size:clamp(1.6rem,4vw,2.7rem);line-height:1.13;margin:.45rem 0 .58rem}
+#resolver-log:empty{display:none}#resolver-log{color:var(--muted);padding-inline-start:1.28rem}
+#resolver-log li{margin:.45rem 0}#resolver-cloud-status:not(:empty){border-left:3px solid var(--accent);background:#352717;padding:.55rem .75rem}
+#cloud-note{font-size:.87rem;margin:.5rem 0 .1rem}
+.suite-knowledge article{scroll-margin-block:1rem}.suite-knowledge article h2{font-size:1.13rem}
+.suite-guided #radar{--accent:#ff73ee;border-color:#a44c97;border-top:3px solid var(--accent)}
+.suite-guided #linea{--accent:#3dffe4}
+:focus-visible{outline:2px solid #ffe390;outline-offset:3px}
+@media(max-width:680px){.module-menu{grid-template-columns:1fr;gap:.72rem}.module-entry{min-height:6.25rem;padding-block:.86rem}.suite-home main{padding-top:1.7rem}}
+@media(max-width:440px){header,footer{padding:.7rem 1rem}main{padding:1rem}.suite-nav a{padding:.4rem .55rem}.suite-bottom a{padding-inline:.35rem}}

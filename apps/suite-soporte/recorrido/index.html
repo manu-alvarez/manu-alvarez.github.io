@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Recorrido opcional de triaje y correlación con avisos ficticios.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Recorrido guiado · Suite de Soporte</title><link rel="stylesheet" href="../studio.css?v=hub-1"><link rel="stylesheet" href="../menu.css?v=1"><script src="../demo.mjs?v=guided-1" type="module"></script></head>
+<body class="suite-guided"><a class="skip" href="#main">Saltar al contenido</a>
+<header class="suite-bar"><a class="brand" href="/">◆ Manuel Álvarez · Portfolio</a><span class="pill">Demo pública · Datos ficticios</span></header>
+<main id="main">
+<nav class="suite-nav" aria-label="Módulos de la Suite"><a href="/apps/suite-soporte/">Centralita</a><a href="/apps/linea-cero/">Línea Cero</a><a href="/apps/radar-l2/">Radar L2</a><a href="/apps/suite-soporte/resolucion/">Resolución</a></nav>
+<h1>Recorrido guiado</h1><p>Aprueba tickets ficticios y compáralos sin salir de esta vista.</p><p id="status" role="status" aria-live="polite"></p>
+<div class="grid">
+<section class="panel" id="linea"><p class="kicker">NIVEL 01</p><h2>Línea Cero</h2>
+<p>Aprueba los dos avisos VPN y los dos de impresión. Cada aviso trae el procedimiento que orienta la primera comprobación.</p>
+<div id="cases"></div><button id="restart" class="alt" type="button">Reiniciar simulación</button></section>
+<section class="panel" id="radar"><p class="kicker">NIVEL 02</p><h2>Radar L2</h2>
+<p>Agrupa avisos del mismo servicio, sede y síntoma en 15 minutos, con al menos dos puestos. Confirma la VPN y descarta la coincidencia de impresión si la evidencia lo justifica.</p>
+<div id="patterns"></div><h3>Decisiones registradas</h3><div id="decisions"></div></section>
+</div>
+<section class="panel"><p class="kicker">AUDITORÍA</p><h2>Cola aprobada <span class="pill" id="count">0</span></h2><p>El reloj del escenario es fijo. Cada cambio queda aquí hasta recargar, reiniciar o cerrar la pestaña.</p><div id="tickets"></div></section>
+<p><a href="../resolucion/">Continuar al módulo de Resolución</a></p>
+</main>
+<footer class="suite-bottom"><nav aria-label="Recursos de la Suite"><a href="/apps/suite-soporte/procedimientos/">Procedimientos</a><a href="/apps/suite-soporte/recorrido/">Recorrido guiado</a><a href="https://github.com/manu-alvarez/suite-soporte">Código</a></nav></footer>
+</body></html>

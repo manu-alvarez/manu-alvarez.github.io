@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Laboratorio simulado de VPN e impresión con segunda opinión de IA.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://suite-soporte-resolucion.manuelalvarezdianez.workers.dev; base-uri 'none'; form-action 'none'">
+<title>Resolución · Suite de Soporte</title><link rel="stylesheet" href="../studio.css?v=hub-1"><link rel="stylesheet" href="../menu.css?v=1"><script src="../laboratorio.mjs?v=1" type="module"></script></head>
+<body class="suite-resolution"><a class="skip" href="#main">Saltar al contenido</a>
+<header class="suite-bar"><a class="brand" href="/">◆ Manuel Álvarez · Portfolio</a><span class="pill">Demo pública · Datos ficticios</span></header>
+<main id="main">
+<nav class="suite-nav" aria-label="Módulos de la Suite"><a href="/apps/suite-soporte/">Centralita</a><a href="/apps/linea-cero/">Línea Cero</a><a href="/apps/radar-l2/">Radar L2</a><a href="/apps/suite-soporte/resolucion/" aria-current="page">Resolución</a></nav>
+<section class="panel" id="resolver" tabindex="-1"><p class="kicker">03 / RESOLUCIÓN</p><h1>Resolver una incidencia</h1>
+<p>Elige VPN o impresión. Diagnostica, aprueba el cambio simulado y comprueba el resultado.</p>
+<div class="fields"><label>Escenario <select id="resolver-case"><option value="vpn">Radar L2 · VPN de una sede</option><option value="print">Línea Cero N1 · Cola de impresión</option></select></label>
+<label class="review"><input type="checkbox" id="resolver-fail">Simular verificación fallida</label></div>
+<article class="card"><h3 id="resolver-title"></h3><p id="resolver-symptom"></p><p id="resolver-outcome" class="advice" tabindex="-1" aria-live="polite"></p>
+<div class="actions" id="resolver-actions"></div><ol id="resolver-log" aria-label="Registro del caso"></ol></article>
+<div class="actions"><button id="resolver-cloud" class="alt" type="button" aria-describedby="cloud-note">Pedir segunda opinión a la IA</button><button type="button" class="alt" id="resolver-reset">Reiniciar este caso</button></div><p id="cloud-note">La IA solo recibe el ejemplo ficticio y no aplica cambios.</p><p id="resolver-cloud-status" role="status"></p></section>
+
+</main>
+<footer class="suite-bottom"><nav aria-label="Recursos de la Suite"><a href="/apps/suite-soporte/procedimientos/">Procedimientos</a><a href="/apps/suite-soporte/recorrido/">Recorrido guiado</a><a href="https://github.com/manu-alvarez/suite-soporte">Código</a></nav></footer>
+</body></html>
