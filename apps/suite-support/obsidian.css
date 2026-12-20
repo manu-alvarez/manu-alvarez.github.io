@@ -1,7 +1,7 @@
 /* Obsidian: shared presentation only. Existing demo controls and IDs remain. */
 :root{--surface-high:#151b2a;--surface-low:#0d121c;--hairline:#30394a;--subtle:#b9c5d8;--warn:#ffd583;--safe:#7be0b9;--focus:#ffe390}
-.linea-cero{--rgb:52,245,225;--hot:#52fce9;--signature:#104342}
-.radar-l2{--rgb:177,151,250;--hot:#c5afff;--signature:#232041}
+body.linea-cero{--rgb:50,255,219;--hot:#3dffe4;--hot-soft:#9dfff0;--signature:#105c54}
+body.radar-l2{--rgb:255,70,230;--hot:#ff73ee;--hot-soft:#ffb4f7;--teal:#ff73ee;--deep:#ffb4f7;--signature:#54204c}
 body.linea-cero,body.radar-l2{
   background:radial-gradient(ellipse 75% 480px at 72% 0,rgba(var(--rgb),.105),transparent 90%),#080b12;
 }
@@ -224,3 +224,23 @@ body.linea-cero,body.radar-l2{
   .comparison-bento .compare-row .method{padding:5px 4px;font-size:12px}
   .comparison-bento .comparison-insight{margin-top:8px;font-size:13px}
 }
+
+
+/* Lighting uses product color, never replaces readable text or status labels. */
+:is(.linea-cero,.radar-l2) .hero{
+  border-color:rgba(var(--rgb),.51);
+  background:radial-gradient(ellipse 66% 145% at 92% 43%,rgba(var(--rgb),.23),transparent 83%),linear-gradient(118deg,#111827,#0e1420 56%,var(--signature));
+  box-shadow:inset 0 3px rgba(var(--rgb),.87),0 0 28px rgba(var(--rgb),.13);
+}
+:is(.linea-cero,.radar-l2) .hero-icon{color:var(--hot);border-color:rgba(var(--rgb),.58)}
+:is(.linea-cero,.radar-l2) .hero .signal-art{color:var(--hot);opacity:.88}
+:is(.linea-cero,.radar-l2) .hero p.product-name{color:var(--hot);text-shadow:0 0 14px rgba(var(--rgb),.45)}
+:is(.linea-cero,.radar-l2) .tabs a[aria-current]{background:rgba(var(--rgb),.14);border-color:rgba(var(--rgb),.58);color:var(--hot)}
+.linea-cero #generate,.radar-l2 #analyze{background:var(--hot);color:#101124;border-color:var(--hot);box-shadow:0 0 15px rgba(var(--rgb),.25)}
+.linea-cero #generate:hover,.radar-l2 #analyze:hover{filter:brightness(1.1)}
+.radar-l2 .scope{background:#28182d;border-color:#8c4183}
+.radar-l2 .compare-row.selected{border-color:var(--hot);box-shadow:0 0 24px rgba(var(--rgb),.16)}
+.radar-l2 .compare-row[data-method=context] .measure::before{background:linear-gradient(90deg,#d841c5,var(--hot))}
+.radar-l2 .comparison-insight{background:#281a30;border-color:#844678;color:#ffe3fa}
+.radar-l2 .comparison-insight::before{color:var(--hot)}
+@media(forced-colors:active){:is(.linea-cero,.radar-l2) .hero p.product-name{color:CanvasText;text-shadow:none}}

@@ -5,17 +5,36 @@
 <meta name="description" content="Demo de soporte IT: aprueba tickets en Línea Cero, contrasta patrones en Radar L2 y revisa los procedimientos.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://suite-soporte-resolucion.manuelalvarezdianez.workers.dev; base-uri 'none'; form-action 'none'">
 <title>Suite de Soporte · Estudio IA</title>
-<link rel="stylesheet" href="./studio.css?v=hub-1"><script type="module" src="./demo.mjs?v=resolver-cloud-2"></script>
+<link rel="stylesheet" href="./studio.css?v=hub-1"><link rel="stylesheet" href="./centralita.css?v=1"><script type="module" src="./demo.mjs?v=resolver-cloud-2"></script>
 </head>
 <body><a class="skip" href="#main">Saltar al contenido</a>
 <header><a class="brand" href="/">◆ Manuel Álvarez · Portfolio</a><span class="pill">Demo pública · datos ficticios</span></header>
 <main id="main">
-<section class="hero"><p class="kicker">PROYECTO DESTACADO / SOPORTE IT N1 → L2</p><h1>Suite de Soporte</h1>
-<p>De la primera llamada a la decisión de soporte. Prueba los dos niveles con el mismo caso.</p>
-<p><strong>Modo público:</strong> ejecuta cambios solo dentro de un simulador, con reglas y casos ficticios. La consulta de IA es opcional: solo envía el identificador de uno de los dos casos de ejemplo, nunca tickets ni datos personales.</p></section>
-<section class="grid" aria-label="Abrir módulos completos">
-<article class="panel" id="entry-n1"><p class="kicker">01 / RECEPCIÓN Y TRIAJE</p><h2><a href="/apps/linea-cero/">Abrir Línea Cero</a></h2><p>Convierte una llamada ficticia en un ticket y revísalo antes de pasarlo a Radar.</p></article>
-<article class="panel"><p class="kicker">02 / INVESTIGACIÓN Y ESCALADO</p><h2><a href="/apps/radar-l2/">Abrir Radar L2</a></h2><p>Compara patrones y analiza el alcance de avisos repetidos.</p></article>
+<section class="hero hub-hero" aria-labelledby="hub-title">
+  <div class="hub-copy">
+    <p class="kicker hub-label"><span aria-hidden="true"></span> CENTRALITA DE SOPORTE IT</p>
+    <h1 id="hub-title">Suite de <span>Soporte</span></h1>
+    <p class="hub-lead">De la llamada al diagnóstico, con cada decisión a la vista.</p>
+    <p class="hub-description">Prueba el flujo N1 → L2 y pide una segunda opinión de IA sobre un caso ficticio. Tú decides qué cambio simulado se aprueba.</p>
+    <div class="hub-actions">
+      <a class="hub-cta" href="#resolver">Probar el laboratorio <span aria-hidden="true">↗</span></a>
+      <a class="hub-secondary" href="#modulos">Ver módulos <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="hub-note">Sin registro · Sin datos de clientes</p>
+  </div>
+  <div class="hub-preview" aria-hidden="true">
+    <div class="hub-preview-head"><span>MAPA DEL RECORRIDO</span><span class="hub-preview-lamp"></span></div>
+    <div class="hub-flow-row theme-n1"><span class="hub-flow-chip">N1</span><span><strong>Triaje</strong><small>Revisar el ticket</small></span><span class="hub-flow-number">01</span></div>
+    <div class="hub-flow-row theme-l2"><span class="hub-flow-chip">L2</span><span><strong>Correlación</strong><small>Contrastar evidencias</small></span><span class="hub-flow-number">02</span></div>
+    <div class="hub-flow-row"><span class="hub-flow-chip">IA</span><span><strong>Resolución</strong><small>Recomendar, aprobar y verificar</small></span><span class="hub-flow-number">03</span></div>
+  </div>
+</section>
+<section class="hub-modules" id="modulos" tabindex="-1" aria-labelledby="modules-title">
+  <div class="hub-section-title"><p class="kicker">MÓDULOS</p><h2 id="modules-title">Dos niveles, un mismo flujo</h2></div>
+  <div class="grid" aria-label="Abrir módulos completos">
+    <article class="panel module-card theme-n1" id="entry-n1"><p class="kicker">N1 / RECEPCIÓN Y TRIAJE</p><h3>Línea Cero</h3><p>Convierte una llamada ficticia en un ticket y revisa el borrador antes de escalar.</p><a href="/apps/linea-cero/">Abrir Línea Cero <span aria-hidden="true">↗</span></a></article>
+    <article class="panel module-card theme-l2"><p class="kicker">L2 / INVESTIGACIÓN Y ESCALADO</p><h3>Radar L2</h3><p>Contrasta avisos repetidos y revisa qué evidencia justifica agruparlos.</p><a href="/apps/radar-l2/">Abrir Radar L2 <span aria-hidden="true">↗</span></a></article>
+  </div>
 </section>
 <nav aria-label="Recorrido de la demo integrada"><a href="#linea">01 · Línea Cero</a><a href="#radar">02 · Radar L2</a><a href="#resolver">03 · Resolver incidencia</a><a href="#kb">04 · Procedimientos</a></nav>
 <p id="status" role="status" aria-live="polite"></p>
@@ -28,8 +47,8 @@
 <div id="patterns"></div><h3>Decisiones registradas</h3><div id="decisions"></div></section>
 </div>
 <section class="panel"><p class="kicker">AUDITORÍA</p><h2>Cola aprobada <span class="pill" id="count">0</span></h2><p>El reloj del escenario es fijo. Cada cambio queda aquí hasta recargar, reiniciar o cerrar la pestaña.</p><div id="tickets"></div></section>
-<section class="panel" id="resolver"><p class="kicker">LABORATORIO · EJECUCIÓN SIMULADA</p><h2>Resolver una incidencia</h2>
-<p>El agente del laboratorio diagnostica y propone un cambio. Tú lo apruebas. Solo se puede cerrar con las comprobaciones en verde; si fallan, se revierte y escala.</p>
+<section class="panel" id="resolver" tabindex="-1"><p class="kicker">LABORATORIO · EJECUCIÓN SIMULADA</p><h2>Resolver una incidencia</h2>
+<p>El simulador propone un cambio y la IA puede darte una segunda opinión. La consulta solo envía el identificador de un caso ficticio. Tú apruebas el cambio; si falla la comprobación, el simulador lo revierte y escala.</p>
 <p><button id="resolver-cloud" class="alt" type="button">Pedir segunda opinión a la IA</button></p><p id="resolver-cloud-status" role="status"></p>
 <div class="fields"><label>Escenario <select id="resolver-case"><option value="vpn">Radar L2 · VPN de una sede</option><option value="print">Línea Cero N1 · Cola de impresión</option></select></label>
 <label class="review"><input type="checkbox" id="resolver-fail">Simular verificación fallida</label></div>
