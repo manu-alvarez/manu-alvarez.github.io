@@ -4,7 +4,7 @@ Técnico en Sistemas Microinformáticos y Redes. Trabajo con Windows, Linux y re
 
 ## Proyectos públicos
 
-La portada muestra la Suite de Soporte como un único caso práctico y permite abrir sus tres etapas. El [catálogo completo](https://manuelalvarez.dev/apps/) conserva las fichas individuales y ordena A–Z las aplicaciones disponibles y los repositorios sin demo, cada uno en su sección.
+La portada reúne la presentación y la historia profesional, con acceso directo al CV y a los proyectos de la misma página. La sección de proyectos muestra la Suite de Soporte como un único caso práctico y permite abrir sus tres etapas. El [catálogo completo](https://manuelalvarez.dev/apps/) conserva las fichas individuales y ordena A–Z las aplicaciones disponibles y los repositorios sin demo, cada uno en su sección.
 
 | Área | Proyecto | Qué encontrarás |
 | --- | --- | --- |
