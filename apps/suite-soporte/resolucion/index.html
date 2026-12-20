@@ -1,20 +1,32 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Laboratorio simulado de VPN e impresión con segunda opinión de IA.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://suite-soporte-resolucion.manuelalvarezdianez.workers.dev; base-uri 'none'; form-action 'none'">
-<title>Resolución · Suite de Soporte</title><link rel="stylesheet" href="../studio.css?v=hub-1"><link rel="stylesheet" href="../menu.css?v=1"><script src="../laboratorio.mjs?v=1" type="module"></script></head>
-<body class="suite-resolution"><a class="skip" href="#main">Saltar al contenido</a>
-<header class="suite-bar"><a class="brand" href="/">◆ Manuel Álvarez · Portfolio</a><span class="pill">Demo pública · Datos ficticios</span></header>
-<main id="main">
-<nav class="suite-nav" aria-label="Módulos de la Suite"><a href="/apps/suite-soporte/">Centralita</a><a href="/apps/linea-cero/">Línea Cero</a><a href="/apps/radar-l2/">Radar L2</a><a href="/apps/suite-soporte/resolucion/" aria-current="page">Resolución</a></nav>
-<section class="panel" id="resolver" tabindex="-1"><p class="kicker">03 / RESOLUCIÓN</p><h1>Resolver una incidencia</h1>
-<p>Elige VPN o impresión. Diagnostica, aprueba el cambio simulado y comprueba el resultado.</p>
-<div class="fields"><label>Escenario <select id="resolver-case"><option value="vpn">Radar L2 · VPN de una sede</option><option value="print">Línea Cero N1 · Cola de impresión</option></select></label>
-<label class="review"><input type="checkbox" id="resolver-fail">Simular verificación fallida</label></div>
-<article class="card"><h3 id="resolver-title"></h3><p id="resolver-symptom"></p><p id="resolver-outcome" class="advice" tabindex="-1" aria-live="polite"></p>
-<div class="actions" id="resolver-actions"></div><ol id="resolver-log" aria-label="Registro del caso"></ol></article>
-<div class="actions"><button id="resolver-cloud" class="alt" type="button" aria-describedby="cloud-note">Pedir segunda opinión a la IA</button><button type="button" class="alt" id="resolver-reset">Reiniciar este caso</button></div><p id="cloud-note">La IA solo recibe el ejemplo ficticio y no aplica cambios.</p><p id="resolver-cloud-status" role="status"></p></section>
-
-</main>
-<footer class="suite-bottom"><nav aria-label="Recursos de la Suite"><a href="/apps/suite-soporte/procedimientos/">Procedimientos</a><a href="/apps/suite-soporte/recorrido/">Recorrido guiado</a><a href="https://github.com/manu-alvarez/suite-soporte">Código</a></nav></footer>
-</body></html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<meta name="description" content="Agente de resolución de incidencias simuladas. Analiza casos de VPN e impresión, propone un plan y verifica el resultado tras la aprobación humana.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://suite-soporte-resolucion.manuelalvarezdianez.workers.dev; base-uri 'none'; form-action 'none'">
+<title>Resolución IA · Suite de Soporte</title>
+<link rel="stylesheet" href="/apps/suite-support/suite.css"><link rel="stylesheet" href="/apps/suite-support/neon.css"><link rel="stylesheet" href="/apps/suite-support/finish.css"><link rel="stylesheet" href="/apps/suite-support/obsidian.css?v=5"><link rel="stylesheet" href="../agente.css?v=1">
+<script defer src="/apps/suite-support/handoff.js?v=2"></script><script type="module" src="../laboratorio.mjs?v=agent-1"></script></head>
+<body class="resolution-ai"><a class="skip" href="#main">Saltar al contenido</a>
+<header class="topbar"><div class="topinner">
+<a class="brand" href="/apps/suite-soporte/" aria-label="Volver a la centralita"><span class="mark" aria-hidden="true">◆</span>Suite de Soporte</a>
+<nav class="tabs" aria-label="Módulos de la Suite"><a href="/apps/linea-cero/">Línea Cero</a><a href="/apps/radar-l2/">Radar L2</a><a href="./" aria-current="page">Resolución IA</a></nav>
+<span class="badge"><span aria-hidden="true"></span>Datos ficticios</span>
+</div></header>
+<main id="main"><div class="shell">
+<section class="hero"><svg class="signal-art agent-art" viewBox="0 0 310 132" width="310" height="132" focusable="false" aria-hidden="true">
+<g fill="none" stroke="currentColor"><path d="M12 66h73l21-43h82l23 43h83M12 66h73l21 43h82l23-43"/><path d="M85 66h126M153 23v86" opacity=".5"/><path d="M153 41l24 25-24 25-24-25z" fill="#503317" stroke-width="2"/><circle cx="153" cy="66" r="7" stroke-width="2"/><circle cx="85" cy="66" r="4" fill="currentColor"/><circle cx="211" cy="66" r="4" fill="currentColor"/><circle cx="294" cy="66" r="4" fill="currentColor"/></g></svg>
+<div class="hero-main"><span class="hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>
+<div><p class="product-name">Resolución IA</p><h1>Del diagnóstico al cierre</h1><p>El agente analiza el caso y propone el siguiente paso. Tú autorizas cualquier cambio simulado.</p><p class="hero-kicker">03 · Resolución supervisada</p></div></div></section>
+<section class="flow-zone agent-flow" aria-label="Caso y progreso"><div class="case-picker"><label for="resolver-case">Caso de prueba</label><select id="resolver-case"><option value="vpn">VPN de una sede</option><option value="print">Cola de impresión</option></select></div>
+<ol class="flow" id="resolver-flow" aria-label="Pasos del proceso"><li class="current" aria-current="step">Análisis</li><li>Aprobación</li><li>Verificación</li></ol></section>
+<p id="radar-context" class="scope" hidden></p>
+<div class="board agent-board" id="resolver"><section class="panel" aria-labelledby="agent-title">
+<div class="panel-head"><h2 id="agent-title">Agente de resolución</h2><p class="sub">Analiza solo ejemplos del laboratorio. No recibe notas ni datos de los tickets.</p></div>
+<div class="buttons"><button id="resolver-cloud" type="button">Analizar con IA <span aria-hidden="true">→</span></button></div>
+<h3 id="resolver-title"></h3><p id="resolver-symptom"></p>
+<p id="resolver-cloud-status" role="status" class="signal">Esperando a que inicies el análisis.</p></section>
+<section class="panel" aria-labelledby="resolver-review"><div class="panel-head"><h2 id="resolver-review">Plan y verificación</h2><p class="sub">Sin aprobación no hay cambio. Sin pruebas correctas no hay cierre.</p></div>
+<p id="resolver-outcome" class="signal" tabindex="-1" aria-live="polite"></p>
+<ol id="resolver-log" aria-label="Registro del caso"></ol><div class="actions" id="resolver-actions"></div></section></div>
+<div class="agent-options"><label class="confirm"><input type="checkbox" id="resolver-fail">Simular verificación fallida</label><button type="button" class="secondary" id="resolver-reset">Reiniciar caso</button></div>
+<footer class="suite-footer"><a href="/apps/suite-soporte/">Volver a la Suite</a><a href="../procedimientos/">Procedimientos</a><span>Entorno simulado · Sin acceso a sistemas corporativos</span></footer>
+</div></main></body></html>

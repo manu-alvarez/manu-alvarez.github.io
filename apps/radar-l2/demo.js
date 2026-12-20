@@ -147,6 +147,21 @@ d.append(detail);
 if(g.decision){
  const {value,reason:reasonLabel}=g.decision;
  d.append(el('p',value==='confirmado'?'Confirmado solo en la demo.':'Descartado · Motivo: '+reasonLabel+'.'));
+ if(value==='confirmado'&&g.mode==='context'&&g.batch.every(x=>x.service==='VPN'&&x.site==='Norte'&&x.sig===SuiteHandoff.catalog.symptom.timeout)){
+   const fromN1=$('scenario').value==='handoff';
+   const hasN1=g.batch.some(x=>x.id.startsWith('LC-'));
+   if(!fromN1||hasN1){
+     const forward=el('button','Enviar a Resolución'), note=el('p',null,'sub');
+     forward.type='button';note.setAttribute('role','status');
+     forward.addEventListener('click',()=>{
+       try{
+         SuiteHandoff.sendResolution({caseId:'vpn',lane:fromN1?'linea-cero':'radar-demo',count:g.batch.length});
+         location.assign('/apps/suite-soporte/resolucion/?desde=radar');
+       }catch{note.textContent='No se pudo transferir el caso en esta pestaña. Abre Resolución y elige VPN.';}
+     });
+     d.append(forward,note);
+   }
+ }
 }else{
  const choices={site:'Sede distinta',symptom:'Síntoma distinto',time:'Fuera de la ventana',evidence:'Datos insuficientes',other:'Otro motivo'};
  const select=el('select');select.id='discard-'+t.id;select.setAttribute('aria-describedby',select.id+'-hint');

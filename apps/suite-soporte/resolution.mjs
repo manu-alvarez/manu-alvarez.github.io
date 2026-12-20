@@ -29,10 +29,20 @@ export function createResolution(id,{failCheck=false}={}){
   function track(action,text){events.push({action,text});}
   return {
     snapshot:()=>({id,...scenario,state,events:events.map(x=>({...x})),checks:Object.entries(checkState),repaired}),
-    diagnose(){
+    diagnose({plan='apply',source='Reglas del laboratorio'}={}){
       if(state!=='ready')throw new Error('El diagnóstico ya se ejecutó.');
-      track('Diagnóstico',scenario.diagnosis);
+      if(!['apply','observe'].includes(plan))throw new Error('Plan no permitido.');
+      track('Diagnóstico · '+source,scenario.diagnosis);
+      if(plan==='observe'){
+        track('Decisión del agente','Falta evidencia. No propone aplicar cambios en este caso.');
+        state='needs_evidence';return;
+      }
       track('Plan propuesto',scenario.plan);state='awaiting_approval';
+    },
+    escalateWithoutChange(){
+      if(state!=='needs_evidence')throw new Error('No hay un diagnóstico pendiente de evidencia.');
+      track('Escalado','Se deja el caso abierto; no se ha aplicado ningún cambio.');
+      state='escalated';
     },
     execute({approved=false}={}){
       if(state!=='awaiting_approval'||approved!==true)throw new Error('La acción requiere aprobación explícita.');
