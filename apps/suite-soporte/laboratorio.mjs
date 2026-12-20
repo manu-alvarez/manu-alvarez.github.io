@@ -71,7 +71,11 @@ function drawResolution(){
   const next={needs_evidence:['Escalar sin cambios',()=>run.escalateWithoutChange()],awaiting_approval:['Aprobar cambio simulado',()=>run.execute({approved:true})],
     awaiting_verification:['Verificar servicio',()=>run.verify()],closure_available:['Cerrar caso verificado',()=>run.close()]};
   const action=next[v.state];
-  if(action)actions.append(btn(action[0],()=>{action[1]();drawResolution();$('#resolver-outcome').focus();}));
+  if(action)actions.append(btn(action[0],()=>{
+    action[1]();drawResolution();$('#resolver-outcome').focus();
+    const state=run.snapshot().state;
+    if(state==='resolved'||state==='escalated')document.dispatchEvent(new CustomEvent('suite-feedback',{detail:state==='resolved'?'save':'decision'}));
+  }));
   if(v.events.length){const a=h('a','Ver ficha y fuente · '+v.source);a.href='../procedimientos/#'+encodeURIComponent(v.source);actions.append(a);}
 }
 for(const opt of select.options)if(!cases.includes(opt.value))throw new Error('Caso de laboratorio inválido.');

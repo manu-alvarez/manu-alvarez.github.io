@@ -6,7 +6,7 @@ Técnico en Sistemas Microinformáticos y Redes. Trabajo con Windows, Linux y re
 
 | Área | Proyecto | Qué encontrarás |
 | --- | --- | --- |
-| Soporte IT | [Suite de Soporte](https://manuelalvarez.dev/apps/suite-soporte/) · [Código](https://github.com/manu-alvarez/suite-soporte) | Laboratorio N1 → L2 con decisiones auditables, resolución simulada y segunda opinión de IA para dos casos ficticios. |
+| Soporte IT | [Suite de Soporte](https://manuelalvarez.dev/apps/suite-soporte/) · [Código](https://github.com/manu-alvarez/suite-soporte) | Tres módulos conectados: triaje, correlación y Resolución IA. Permite recorrer un caso VPN ficticio hasta la aprobación, verificación y cierre. |
 | Sistemas | [MSB](https://github.com/manu-alvarez/MSB) | Catálogo de servicios con interfaz web, scripts y configuración de procesos de escritorio. |
 | Agentes | [Agent-Sr-Smith](https://github.com/manu-alvarez/Agent-Sr-Smith) · [Web](https://manu-alvarez.github.io/Agent-Sr-Smith/) | Generador de scaffolding ZIP con runtime portable Node.js, MCP local, RAG y orquestación multirol. La web estática requiere conectividad a proveedores para las funciones LLM. |
 | IA y datos | [MCP-agent-memory](https://github.com/manu-alvarez/MCP-agent-memory) | Componentes Python de memoria para agentes, con código de recuperación, configuración y pruebas. |

@@ -52,7 +52,8 @@
    const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
    const note={
     tap:[680,520,.065,.09],select:[760,565,.075,.08],enable:[620,835,.10,.10],
-    save:[530,740,.12,.10],decision:[625,465,.12,.10]
+    save:[530,740,.12,.10],decision:[625,465,.12,.10],
+    triaje:[560,760,.095,.085],radar:[740,540,.095,.085],resolucion:[650,940,.10,.085]
    }[kind]||[680,520,.065,.09];
    const [start,end,duration,volume]=note;
    osc.type='sine';
@@ -84,6 +85,15 @@
  });
  document.addEventListener('click',e=>{
   if(!e.isTrusted)return;
+  const card=e.target.closest?.('a[data-suite-cue]');
+  if(card&&active&&!e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&(!card.target||card.target==='_self')&&!card.hasAttribute('download')){
+   e.preventDefault();
+   const target=card.href;
+   void playFromGesture(card.dataset.suiteCue);
+   // Allow the short cue to start before a same-tab navigation.
+   setTimeout(()=>location.assign(target),115);
+   return;
+  }
   const el=e.target.closest?.('button, summary, select, input[type="checkbox"]');
   if(!el||el===sound||el.matches(':disabled,[aria-disabled="true"]'))return;
   void playFromGesture(el.matches('select')?'select':'tap');
