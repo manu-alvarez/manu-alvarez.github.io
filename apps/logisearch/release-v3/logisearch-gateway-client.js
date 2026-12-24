@@ -5,6 +5,26 @@ export { imageIdea,imagePrompt,imageLabel } from './image-prompt.mjs';
 const cfg=globalThis.LOGISEARCH_BACKEND;
 let pending,session,loader;
 const fields={generate:'prompt',search:'query',image:'prompt'};
+let healthPending,healthCached;
+const serviceLabels={search:'La búsqueda con fuentes web está en pausa. No se realizará una consulta sin fuentes. Si solo necesitas una explicación conceptual o un borrador, abre Asistente de texto.',generate:'El asistente de texto está en pausa o no dispone de cuota gratuita. No se ha generado ninguna respuesta.',image:'La generación de imágenes está en pausa o no dispone de cuota gratuita.'};
+export async function assertAvailability(action){
+ const kind=action==='answer'?'search':action;
+ if(!cfg?.endpoint||!Object.hasOwn(serviceLabels,kind))throw Error('Servicio no disponible.');
+ let state;
+ try{
+  if(healthCached?.until>Date.now()) state=healthCached.value;
+  else {
+   if(!healthPending)healthPending=(async()=>{
+    const r=await fetch(cfg.endpoint+'/health',{method:'GET',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(6000)});
+    if(!r.ok)throw Error('health unavailable');
+    const data=await r.json();if(!data.available||typeof data.available[kind]!=='boolean')throw Error('health unavailable');
+    healthCached={value:data.available,until:Date.now()+10000};return data.available;
+   })().finally(()=>{healthPending=undefined});
+   state=await healthPending;
+  }
+ }catch{const e=Error('No se pudo comprobar el estado del servicio. No se ha enviado ninguna consulta.');e.status=503;throw e;}
+ if(state[kind]!==true){const e=Error(serviceLabels[kind]);e.status=503;throw e;}
+}
 const errText=(r,p)=>p?.error||(r.status===429?'Se ha agotado la cuota de hoy.':'El servicio no está disponible.');
 const fetchJson=async(path,body,token)=>{
  const r=await fetch(cfg.endpoint+path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(30000)});
@@ -54,11 +74,13 @@ async function authorized(action,payload){
 }
 export async function gateway(action,payload){
  if(action==='answer'){
+  await assertAvailability('search');
   const result=await groundedAnswer(authorized,payload);
   await saveResult({kind:'search',label:payload.query,body:result.text});
   return result;
  }
  if(!Object.hasOwn(fields,action)||typeof payload?.[fields[action]]!=='string')throw Error('Solicitud no válida.');
+ await assertAvailability(action);
  if(action==='image'){
   const blob=await authorized(action,{prompt:payload.prompt});
   await saveResult({kind:'image',label:payload.label??payload.prompt,blob});
