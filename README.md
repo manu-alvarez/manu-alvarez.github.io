@@ -94,7 +94,7 @@ Formación en SMR y prácticas de sistemas en Codearts Solutions. Mi formación 
 - Teringo MailOps: importación local EML/TXT y clasificación/borradores, metadatos opcionales, CSV. No hay envío ni conexión a un buzón.
 - CombiPro: clave temporal, sin persistencia ni consultas automáticas; datos externos no comprobados.
 - GasStation: gestión operativa local de práctica; cinco flujos comprobados (checklist, caducidades, incidencias, horas y guardado). No es un buscador de combustible ni conexión a sistemas reales.
-- LogiSearch: Worker actualizado al modelo Llama 3.3 70B Workers AI Free (8 solicitudes de texto/día); Tavily e imagen desactivadas hasta verificar sus cuotas. Pruebas de rechazo sin sesión; generación de una consulta real pendiente.
+- LogiSearch: Worker actualizado al modelo Llama 3.3 70B Workers AI Free (8 solicitudes de texto/día); Tavily e imagen desactivadas hasta verificar sus cuotas. Pruebas de rechazo sin sesión; generación de texto real verificada desde la interfaz pública.
 - Nikolina: carta interactiva disponible y widget de voz pausado hasta verificar cuenta y agente aislado; sin acceder a reservas o datos reales.
 
 - LogiSearch: modo de texto independiente para conceptos y borradores sin web, distintivo de contenido no verificado; búsqueda pausada se informa antes de verificar sesión. No hay respuestas simuladas ni fallback automático.
