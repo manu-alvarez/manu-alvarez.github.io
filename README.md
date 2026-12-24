@@ -84,7 +84,15 @@ Formación en SMR y prácticas de sistemas en Codearts Solutions. Mi formación 
 
 ### Revisión de disponibilidad de aplicaciones (24/12/2026)
 
-- El catálogo candidato mantiene las 15 aplicaciones, orden y filtros originales y diferencia herramientas locales, laboratorios, conexión externa, clave propia y servicios pausados. Abrir una página no implica que todos sus servicios estén operativos.
-- Auditoría: las 15 rutas públicas, catálogo, CV y entradas de OpenDive/BYOK/Companion respondieron HTTP 200; el DOM del catálogo candidato mostró las 15 etiquetas sin errores ni desbordamiento en 390×844.
-- OpenDive: ya se verificó la navegación por texto en Chromium remoto. El candidato refuerza cierre y ciclo del micrófono; voz en iPhone y uso real de clave BYOK quedan por validar. No se ejecutaron llamadas de IA de pago.
-- Cambios verificados en copia de trabajo: publicación aún pendiente.
+- El catálogo publicado mantiene las 15 aplicaciones, orden y filtros originales y diferencia herramientas locales, laboratorios, conexión externa, clave propia y servicios pausados. Abrir una página no implica que todos sus servicios estén operativos.
+- Auditoría: las 15 rutas públicas, catálogo, CV y entradas de OpenDive/BYOK/Companion respondieron HTTP 200; el DOM del catálogo mostró las 15 etiquetas sin errores ni desbordamiento en 390×844.
+- OpenDive: ya se verificó la navegación por texto en Chromium remoto. El despliegue refuerza cierre y ciclo del micrófono, con órdenes naturales en español y confirmación de acción; voz en iPhone y uso real de clave BYOK quedan por validar. No se ejecutaron llamadas de IA de pago.
+- Cambios de la primera ronda publicados y verificados en HTTPS.
+
+- Suite de Soporte: recorrido público completo con IA real de Workers AI en N1 y Resolución, 52 pruebas; los datos son sintéticos y los cambios supervisados.
+- OpenDive: 21 pruebas; interfaz pública móvil y comandos locales verificados sin nuevas sesiones remotas ni inferencia.
+- Teringo MailOps: importación local EML/TXT y clasificación/borradores, metadatos opcionales, CSV. No hay envío ni conexión a un buzón.
+- CombiPro: clave temporal, sin persistencia ni consultas automáticas; datos externos no comprobados.
+- GasStation: gestión operativa local de práctica; cinco flujos comprobados (checklist, caducidades, incidencias, horas y guardado). No es un buscador de combustible ni conexión a sistemas reales.
+- LogiSearch: Worker actualizado al modelo Llama 3.3 70B Workers AI Free (8 solicitudes de texto/día); Tavily e imagen desactivadas hasta verificar sus cuotas. Pruebas de rechazo sin sesión; generación de una consulta real pendiente.
+- Nikolina: carta interactiva disponible y widget de voz pausado hasta verificar cuenta y agente aislado; sin acceder a reservas o datos reales.

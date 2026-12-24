@@ -29,7 +29,7 @@ function beginSession(){
   await loadChallenge();
   return await new Promise((resolve,reject)=>{
    const box=document.createElement('dialog');box.style.cssText='max-width:min(440px,92vw);border:1px solid #247a8b;border-radius:14px;background:#10202c;color:#edfaff;padding:1.35rem';box.setAttribute('aria-label','Verificación de LogiSearch');
-   box.innerHTML='<h2>Activar búsqueda e IA</h2><p>Verificación de Cloudflare para proteger el servicio gratuito. Evita incluir datos personales en las consultas.</p><div></div><p role="status" aria-live="polite"></p><button type="button">Cancelar</button>';
+   box.innerHTML='<h2>Activar búsqueda e IA</h2><p>Verificación de Cloudflare para proteger el servicio sujeto a disponibilidad y cuota gratuita. Evita incluir datos personales en las consultas.</p><div></div><p role="status" aria-live="polite"></p><button type="button">Cancelar</button>';
    const panel=box.querySelector('div'), status=box.querySelector('[role=status]');let id,settled=false;
    const done=(e,result)=>{if(settled)return;settled=true;clearTimeout(timer);if(id!==undefined)globalThis.turnstile.remove(id);box.close();box.remove();e?reject(e):resolve(result)};
    const timer=setTimeout(()=>done(Error('Verificación caducada. Vuelve a intentarlo.')),120000);
