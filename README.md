@@ -98,3 +98,5 @@ Formación en SMR y prácticas de sistemas en Codearts Solutions. Mi formación 
 - Nikolina: carta interactiva disponible y widget de voz pausado hasta verificar cuenta y agente aislado; sin acceder a reservas o datos reales.
 
 - LogiSearch: modo de texto independiente para conceptos y borradores sin web, distintivo de contenido no verificado; búsqueda pausada se informa antes de verificar sesión. No hay respuestas simuladas ni fallback automático.
+
+- CombiPro: agenda europea informativa principal con cuatro ligas principales, Champions y Europa League condicionales, ventana siete días Europe/Madrid y clave propia temporal. No se consultaron datos reales durante las pruebas de desarrollo; la agenda de eventos del proveedor no consume créditos según sus docs. Área anterior disponible sin cambios de lógica.
