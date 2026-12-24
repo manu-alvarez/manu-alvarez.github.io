@@ -100,3 +100,5 @@ Formación en SMR y prácticas de sistemas en Codearts Solutions. Mi formación 
 - LogiSearch: modo de texto independiente para conceptos y borradores sin web, distintivo de contenido no verificado; búsqueda pausada se informa antes de verificar sesión. No hay respuestas simuladas ni fallback automático.
 
 - CombiPro: agenda europea informativa principal con cuatro ligas principales, Champions y Europa League condicionales, ventana siete días Europe/Madrid y clave propia temporal. No se consultaron datos reales durante las pruebas de desarrollo; la agenda de eventos del proveedor no consume créditos según sus docs. Área anterior disponible sin cambios de lógica.
+
+- CombiPro premium: agenda pública automática con clave de The Odds API protegida en Worker Free y sin consumo de créditos de calendario; cuatro ligas y UEFA según ventana. Primera consulta real y caché comprobados. Área de cálculo informativo separada, con clave propia; auditoría de porcentajes y retornos hipotéticos. Sin predicción de resultados ni apuestas.
