@@ -80,3 +80,11 @@ Los controles automatizados acreditan compilación, pruebas o publicación segú
 Formación en SMR y prácticas de sistemas en Codearts Solutions. Mi formación complementaria incluye Cisco CCST, Kanban Essentials Certified y Scrum Fundamentals Certified.
 
 [CV en HTML](Manu.Alvarez-CV.html) · [LinkedIn](https://linkedin.com/in/manu-alvarez-dev) · [GitHub](https://github.com/manu-alvarez)
+
+
+### Revisión de disponibilidad de aplicaciones (24/12/2026)
+
+- El catálogo candidato mantiene las 15 aplicaciones, orden y filtros originales y diferencia herramientas locales, laboratorios, conexión externa, clave propia y servicios pausados. Abrir una página no implica que todos sus servicios estén operativos.
+- Auditoría: las 15 rutas públicas, catálogo, CV y entradas de OpenDive/BYOK/Companion respondieron HTTP 200; el DOM del catálogo candidato mostró las 15 etiquetas sin errores ni desbordamiento en 390×844.
+- OpenDive: ya se verificó la navegación por texto en Chromium remoto. El candidato refuerza cierre y ciclo del micrófono; voz en iPhone y uso real de clave BYOK quedan por validar. No se ejecutaron llamadas de IA de pago.
+- Cambios verificados en copia de trabajo: publicación aún pendiente.
