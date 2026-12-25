@@ -4,9 +4,9 @@ export { saveResult,openSaved };
 export { imageIdea,imagePrompt,imageLabel } from './image-prompt.mjs';
 const cfg=globalThis.LOGISEARCH_BACKEND;
 let pending,session,loader;
-const fields={generate:'prompt',search:'query',image:'prompt'};
+const fields={generate:'prompt',search:'query',image:'prompt',datasets:'query'};
 let healthPending,healthCached;
-const serviceLabels={search:'La búsqueda con fuentes web está en pausa. No se realizará una consulta sin fuentes. Si solo necesitas una explicación conceptual o un borrador, abre Asistente de texto.',generate:'El asistente de texto está en pausa o no dispone de cuota gratuita. No se ha generado ninguna respuesta.',image:'La generación de imágenes está en pausa o no dispone de cuota gratuita.'};
+const serviceLabels={datasets:'El catálogo oficial de datos está temporalmente en pausa. No se ha consultado una fuente alternativa.',search:'La búsqueda con fuentes web está en pausa. No se realizará una consulta sin fuentes. Si solo necesitas una explicación conceptual o un borrador, abre Asistente de texto.',generate:'El asistente de texto está en pausa o no dispone de cuota gratuita. No se ha generado ninguna respuesta.',image:'La generación de imágenes está en pausa o no dispone de cuota gratuita.'};
 export async function assertAvailability(action){
  const kind=action==='answer'?'search':action;
  if(!cfg?.endpoint||!Object.hasOwn(serviceLabels,kind))throw Error('Servicio no disponible.');
