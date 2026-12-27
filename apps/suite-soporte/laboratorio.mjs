@@ -1,9 +1,15 @@
 import {cases,createResolution} from './resolution.mjs?v=agent-1';
+import {bindPersonalAvailability,personalPlan} from '/apps/suite-support/personal-ai.mjs?v=1';
 const $=s=>document.querySelector(s);
 const h=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
 const btn=(text,action)=>{const e=h('button',text);e.type='button';e.addEventListener('click',action);return e;};
 const cloudURL='https://suite-soporte-resolucion.manuelalvarezdianez.workers.dev/v1/resolution';
 const cloudButton=$('#resolver-cloud'), cloudStatus=$('#resolver-cloud-status'), select=$('#resolver-case');
+const personalButton=$('#resolver-personal');
+const personalToken=bindPersonalAvailability(personalButton);
+const personalLabel=$('#resolver-personal-label');
+new MutationObserver(()=>{personalLabel.hidden=personalButton.hidden}).observe(personalButton,{attributes:true,attributeFilter:['hidden']});
+personalLabel.hidden=personalButton.hidden;
 let run,cloudController;
 const transferred=new URLSearchParams(location.search).get('desde')==='radar'?window.SuiteHandoff?.readResolution():null;
 if(transferred)select.value=transferred.caseId;
@@ -19,13 +25,20 @@ function providerName(data){
   if(data?.source==='cloudflare'&&data.model==='@cf/meta/llama-3.3-70b-instruct-fp8-fast')return 'Cloudflare Workers AI';
   return null;
 }
-cloudButton.addEventListener('click',async()=>{
+async function analyzeCase(personal=false){
   if(cloudController||run.snapshot().state!=='ready')return;
   const active=run,controller=cloudController=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),10000);
-  cloudButton.disabled=true;cloudStatus.textContent='El agente está analizando el caso ficticio…';
-  let plan='apply',source='Reglas del laboratorio',message='IA no disponible. El plan visible procede de reglas del laboratorio.';
+  const timer=setTimeout(()=>controller.abort(),personal?80000:10000);
+  cloudButton.disabled=personalButton.disabled=true;cloudStatus.textContent=personal?'DeepSeek personal analiza exclusivamente el ejemplo ficticio…':'El agente está analizando el caso ficticio…';
+  let plan='apply',source='Reglas del laboratorio',message=personal?'DeepSeek personal no disponible. El plan visible procede de reglas del laboratorio; no se usa otra IA.':'IA no disponible. El plan visible procede de reglas del laboratorio.';
   try {
+    if(personal){
+      const token=personalToken();
+      if(!token)throw Error('Sesión personal no disponible');
+      const data=await personalPlan(active.snapshot().id,token,fetch,controller.signal);
+      source='DeepSeek V4.1 Flash 1214 · personal';plan=data.planId;
+      message='Analizado por '+source+'. '+(plan==='observe'?'El agente pide más evidencia y no propone cambios.':'El agente propone un cambio reversible para tu revisión.');
+    }else{
     const url=cloudURL+'?case='+encodeURIComponent(active.snapshot().id);
     const res=await fetch(url,{signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
     if(res.ok){
@@ -34,6 +47,7 @@ cloudButton.addEventListener('click',async()=>{
         source=provider;plan=data.planId;
         message='Analizado por '+source+(data.cached===true?' · resultado guardado':'')+'. '+(plan==='observe'?'El agente pide más evidencia y no propone cambios.':'El agente propone un cambio reversible para tu revisión.');
       }
+    }
     }
   } catch { /* Offline path stays explicit. */ }
   finally {
@@ -45,7 +59,9 @@ cloudButton.addEventListener('click',async()=>{
       drawResolution();$('#resolver-outcome').focus();
     }
   }
-});
+}
+cloudButton.addEventListener('click',()=>analyzeCase(false));
+personalButton.addEventListener('click',()=>analyzeCase(true));
 function initResolution(){
   cloudController?.abort();cloudController=undefined;
   cloudStatus.textContent='Esperando a que inicies el análisis.';
@@ -66,7 +82,7 @@ function drawResolution(){
   const log=$('#resolver-log');log.replaceChildren(...v.events.map(({action,text})=>{
     const row=h('li');row.append(h('strong',action+': '),document.createTextNode(text));return row;
   }));
-  cloudButton.disabled=v.state!=='ready'||Boolean(cloudController);
+  cloudButton.disabled=personalButton.disabled=v.state!=='ready'||Boolean(cloudController);
   const actions=$('#resolver-actions');actions.replaceChildren();
   const next={needs_evidence:['Escalar sin cambios',()=>run.escalateWithoutChange()],awaiting_approval:['Aprobar cambio simulado',()=>run.execute({approved:true})],
     awaiting_verification:['Verificar servicio',()=>run.verify()],closure_available:['Cerrar caso verificado',()=>run.close()]};

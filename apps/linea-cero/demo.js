@@ -8,22 +8,30 @@ const cases={
 const $=id=>document.getElementById(id);
 let state='idle',tickets=[], notesDraft=false;
 const suggestedChecks={vpn:'Pide el código exacto del error de la VPN.',mail:'Confirma desde qué hora no sincroniza Outlook.',printer:'Comprueba si otro puesto de prueba puede imprimir.'};
-let aiRevision=0;
+let aiRevision=0,aiPending=false,personalAccess=null,personalPlanner=null;
+const personalButton=$('ai-personal');
+new MutationObserver(()=>{$('ai-personal-label').hidden=personalButton.hidden}).observe(personalButton,{attributes:true,attributeFilter:['hidden']});
+// Import has no external request; only a validated owner session enables this control.
+import('/apps/suite-support/personal-ai.mjs?v=1').then(m=>{personalAccess=m.bindPersonalAvailability(personalButton);personalPlanner=m.personalSuggestion;}).catch(()=>{});
 function resetAi(show=false){
- aiRevision++;
+ aiRevision++;aiPending=false;
  $('ai-panel').hidden=!show;
- $('ai-check').disabled=false;
+ $('ai-check').disabled=personalButton.disabled=false;
  $('ai-result').hidden=true;
  $('ai-result').textContent='';
 }
-$('ai-check').addEventListener('click',async()=>{
+async function suggestCheck(personal=false){
  const preset=$('case').value;
- if(!Object.hasOwn(suggestedChecks,preset)||state!=='review')return;
+ if(!Object.hasOwn(suggestedChecks,preset)||state!=='review'||notesDraft||aiPending)return;
  const revision=++aiRevision;
- $('ai-check').disabled=true;
- const status=$('ai-result');status.hidden=false;status.textContent='Buscando una comprobación…';
+ aiPending=true;$('ai-check').disabled=personalButton.disabled=true;
+ const status=$('ai-result');status.hidden=false;status.textContent=personal?'DeepSeek personal analiza el caso ficticio…':'Buscando una comprobación…';
  let result={source:'rules',suggestion:suggestedChecks[preset]};
  try{
+   if(personal){
+     const token=personalAccess?.();if(!token||!personalPlanner)throw Error('Sesión personal no disponible');
+     result=await personalPlanner(preset,token);
+   }else{
    const url=new URL('https://suite-soporte-ia.manuelalvarezdianez.workers.dev/v1/suggest');
    url.searchParams.set('case',preset);
    const response=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(10000),redirect:'error'});
@@ -31,11 +39,14 @@ $('ai-check').addEventListener('click',async()=>{
      const data=await response.json();
      if(data&&typeof data.suggestion==='string'&&data.suggestion.length<=180&&['cloudflare-ai','openrouter-free','rules'].includes(data.source))result=data;
    }
+   }
  }catch{}
  if(revision!==aiRevision)return;
- status.textContent=(result.source==='rules'?'Sugerencia por reglas: ':'Sugerencia de IA: ')+result.suggestion;
- $('ai-check').disabled=false;
-});
+ status.textContent=(result.source==='rules'?(personal?'DeepSeek personal no disponible. Sugerencia por reglas (sin otra IA): ':'Sugerencia por reglas: '):result.source==='deepseek-personal'?'Sugerencia de DeepSeek V4.1 Flash 1214 · personal: ':'Sugerencia de IA: ')+result.suggestion;
+ aiPending=false;$('ai-check').disabled=personalButton.disabled=false;
+}
+$('ai-check').addEventListener('click',()=>suggestCheck(false));
+personalButton.addEventListener('click',()=>suggestCheck(true));
 const example='Desde esta mañana no puedo entrar en la VPN; reinicié y sigue igual';
 function draftNotes(text){
   const evidence=[];

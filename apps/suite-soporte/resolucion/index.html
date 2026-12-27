@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
 <meta name="description" content="Agente de resolución de incidencias simuladas. Analiza casos de VPN e impresión, propone un plan y verifica el resultado tras la aprobación humana.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://suite-soporte-resolucion.manuelalvarezdianez.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://suite-soporte-resolucion.manuelalvarezdianez.workers.dev https://personal-ai-gateway.manuelalvarezdianez.workers.dev; base-uri 'none'; form-action 'none'">
 <title>Resolución IA · Suite de Soporte</title>
 <link rel="stylesheet" href="/apps/suite-support/suite.css"><link rel="stylesheet" href="/apps/suite-support/neon.css"><link rel="stylesheet" href="/apps/suite-support/finish.css"><link rel="stylesheet" href="/apps/suite-support/obsidian.css?v=5"><link rel="stylesheet" href="../agente.css?v=1">
-<script defer src="/apps/suite-support/handoff.js?v=2"></script><script defer src="/apps/suite-support/obsidian.js?v=3"></script><script type="module" src="../laboratorio.mjs?v=agent-2"></script></head>
+<script defer src="/apps/suite-support/handoff.js?v=2"></script><script defer src="/apps/suite-support/obsidian.js?v=3"></script><script type="module" src="../laboratorio.mjs?v=agent-3"></script></head>
 <body class="resolution-ai"><a class="skip" href="#main">Saltar al contenido</a>
 <header class="topbar"><div class="topinner">
 <a class="brand" href="/apps/suite-soporte/" aria-label="Volver a la centralita"><span class="mark" aria-hidden="true">◆</span>Suite de Soporte</a>
@@ -22,12 +22,12 @@
 <p id="radar-context" class="scope" hidden></p>
 <div class="board agent-board" id="resolver"><section class="panel" aria-labelledby="agent-title">
 <div class="panel-head"><h2 id="agent-title">Agente de resolución</h2><p class="sub">Analiza solo ejemplos del laboratorio. No recibe notas ni datos de los tickets.</p></div>
-<div class="buttons"><button id="resolver-cloud" type="button">Analizar con IA <span aria-hidden="true">→</span></button></div>
+<div class="buttons"><button id="resolver-cloud" type="button">Analizar con IA <span aria-hidden="true">→</span></button><button id="resolver-personal" type="button" class="secondary" hidden>Analizar con DeepSeek personal (caso ficticio)</button></div><p class="sub" id="resolver-personal-label" hidden>Al pulsar autorizas enviar este ejemplo estático a DeepSeek personal (dl.new), nunca datos de tickets ni notas.</p>
 <h3 id="resolver-title"></h3><p id="resolver-symptom"></p>
 <p id="resolver-cloud-status" role="status" class="signal">Esperando a que inicies el análisis.</p></section>
 <section class="panel" aria-labelledby="resolver-review"><div class="panel-head"><h2 id="resolver-review">Plan y verificación</h2><p class="sub">Sin aprobación no hay cambio. Sin pruebas correctas no hay cierre.</p></div>
 <p id="resolver-outcome" class="signal" tabindex="-1" aria-live="polite"></p>
 <ol id="resolver-log" aria-label="Registro del caso"></ol><div class="actions" id="resolver-actions"></div></section></div>
 <div class="agent-options"><label class="confirm"><input type="checkbox" id="resolver-fail">Simular verificación fallida</label><button type="button" class="secondary" id="resolver-reset">Reiniciar caso</button></div>
-<footer class="suite-footer"><a href="/apps/suite-soporte/">Volver a la Suite</a><a href="../procedimientos/">Procedimientos</a><span>Entorno simulado · Sin acceso a sistemas corporativos</span></footer>
+<footer class="suite-footer"><a href="/apps/suite-soporte/">Volver a la Suite</a><a href="../procedimientos/">Procedimientos</a><a href="https://manuelalvarez.dev/MSB/apps/personal-ai/" rel="noopener noreferrer">Configurar IA personal</a><span>Entorno simulado · Sin acceso a sistemas corporativos</span></footer>
 </div></main></body></html>
