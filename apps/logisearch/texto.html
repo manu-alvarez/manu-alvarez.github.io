@@ -21,13 +21,18 @@
 <form id="text-form" class="panel">
 <div class="field"><label for="operation">Qué necesitas</label><select id="operation"><option value="concept">Explicar un concepto general</option><option value="draft">Redactar un borrador</option><option value="organize">Organizar ideas o un procedimiento orientativo</option></select></div>
 <div class="field"><label for="prompt">Cuéntame qué necesitas</label><textarea id="prompt" required maxlength="2500" placeholder="Ej.: Explica a grandes rasgos qué es la logística inversa."></textarea><span class="count" id="count">0 / 2500</span></div>
-<p>Tu texto se enviará al proveedor de IA tras la verificación. Evita información personal, empresarial sensible o confidencial.</p>
+<div id="personal-fields" class="field" hidden>
+<label for="text-provider">Motor de IA</label>
+<select id="text-provider" aria-describedby="provider-notice"><option value="standard">IA estándar de LogiSearch</option><option value="personal">DeepSeek 1214 · personal Free</option></select>
+<a href="https://manuelalvarez.dev/MSB/apps/personal-ai/">Administrar mi sesión de IA personal</a>
+</div>
+<p id="provider-notice">Tu texto se enviará al proveedor de IA tras la verificación. Evita información personal, empresarial sensible o confidencial.</p>
 <button type="submit" id="submit">Generar texto</button>
 <div id="status" role="status" aria-live="polite"></div>
 </form>
-<section id="answer" class="panel" hidden aria-labelledby="answer-title"><h2 id="answer-title">Respuesta generada</h2><p>Sin fuentes web · contenido orientativo, no verificado</p><div id="result"></div></section>
+<section id="answer" class="panel" hidden aria-labelledby="answer-title"><h2 id="answer-title">Respuesta generada</h2><p id="answer-source">Sin fuentes web · contenido orientativo, no verificado</p><div id="result"></div></section>
 </main>
 <footer>LogiSearch AI · Disponibilidad sujeta a cuota gratuita</footer>
-<script type="module" src="./release-v3/text-only.mjs?verified=20261224-textonly"></script>
+<script type="module" src="./release-v3/text-only.mjs?v=20261227-personal"></script>
 </body>
 </html>
