@@ -1,66 +1,74 @@
 # Manuel Álvarez Diánez
 
-Técnico en Sistemas Microinformáticos y Redes. Trabajo con Windows, Linux y redes, y desarrollo herramientas de automatización e IA. Este repositorio contiene [mi portfolio](https://manu-alvarez.github.io/). La página principal se edita en [index.html](index.html) y los recursos gráficos están en [assets](assets/).
+Técnico en Sistemas Microinformáticos y Redes. Trabajo con Windows, Linux, macOS y redes, y desarrollo herramientas de soporte, automatización e inteligencia artificial. Este repositorio contiene mi [portfolio profesional](https://manuelalvarez.dev/), con [catálogo de proyectos](https://manuelalvarez.dev/apps/) y [CV](https://manuelalvarez.dev/CV-Manuel_Alvarez_Dianez.pdf).
 
-## Proyectos públicos
-
-La portada reúne la presentación y la historia profesional, con acceso directo al CV y a los proyectos de la misma página. La sección de proyectos muestra la Suite de Soporte como un único caso práctico y permite abrir sus tres etapas. El [catálogo completo](https://manuelalvarez.dev/apps/) conserva las fichas individuales y ordena A–Z las aplicaciones disponibles y los repositorios sin demo, cada uno en su sección.
+## Proyectos destacados
 
 | Área | Proyecto | Qué encontrarás |
 | --- | --- | --- |
-| Soporte IT | [Suite de Soporte](https://manuelalvarez.dev/apps/suite-soporte/) · [Código](https://github.com/manu-alvarez/suite-soporte) | Tres módulos conectados: triaje, correlación y Resolución IA. Permite recorrer un caso VPN ficticio hasta la aprobación, verificación y cierre. |
-| Soporte IT / IA | [Resolución IA](https://manuelalvarez.dev/apps/suite-soporte/resolucion/) | Módulo de la Suite con ficha propia: análisis, aprobación humana, verificación y cierre simulado. |
-| Ingeniería de IA | [UIEP — Universal Intelligence Engineering Platform](https://manuelalvarez.dev/MSB/apps/uiep/) · [Código público](https://github.com/manu-alvarez/MSB/tree/main/apps/uiep) | Diseña, valida, versiona y exporta 20 familias de artefactos. OpenDive abre Chromium remoto aislado, con navegación por texto verificada y confirmación de acciones; cuota gratuita y disponibilidad limitadas. [Dive BYOK](https://manuelalvarez.dev/MSB/apps/uiep/dive-byok.html) permite configurar una clave propia y seleccionar modelos gratuitos; inferencia BYOK y voz en iPhone pendientes de aceptación. Los artefactos declarativos requieren su propio entorno de ejecución. |
-| Sistemas | [MSB](https://github.com/manu-alvarez/MSB) | Catálogo de servicios con interfaz web, scripts y configuración de procesos de escritorio. |
-| Agentes | [Agent-Sr-Smith](https://github.com/manu-alvarez/Agent-Sr-Smith) · [Web](https://manu-alvarez.github.io/Agent-Sr-Smith/) | Generador de scaffolding ZIP con runtime portable Node.js, MCP local, RAG y orquestación multirol. La web estática requiere conectividad a proveedores para las funciones LLM. |
-| IA y datos | [MCP-agent-memory](https://github.com/manu-alvarez/MCP-agent-memory) | Componentes Python de memoria para agentes, con código de recuperación, configuración y pruebas. |
-| Servicios web | [msb-traductor-backend](https://github.com/manu-alvarez/msb-traductor-backend) | API TypeScript para extraer texto de documentos y solicitar traducciones y resúmenes a Groq. |
-| Desarrollo móvil | [CalendarioMaya-ManoElectricaAzul](https://github.com/manu-alvarez/CalendarioMaya-ManoElectricaAzul) | Proyecto de calendario con el código de la aplicación y una carpeta de APK. |
-| Audio | [FoZ-SoundPro](https://github.com/manu-alvarez/FoZ-SoundPro) · [Web](https://manu-alvarez.github.io/FoZ-SoundPro/) | Estudio web local v1.7.1: secuenciador, pads, looper de 12 pistas, mixer/EQ, DJ Decks, Synth Lab, MIDI Learn y exportación WAV/MIDI. Controles MIDI comprobados por pruebas automatizadas; aceptación con controlador físico pendiente. |
-| Operaciones | [LogiTrack-Warehouse-System](https://github.com/manu-alvarez/LogiTrack-Warehouse-System) | Documentación, prompts y scripts para organizar operaciones de almacén. |
+| Soporte IT | [Suite de Soporte](https://manuelalvarez.dev/apps/suite-soporte/) · [Código](https://github.com/manu-alvarez/suite-soporte) | Triaje, correlación y resolución asistida de incidencias; recorrido con casos ficticios, aprobación, verificación y cierre. |
+| Ingeniería de IA | [Agent Sr. Smith](https://manuelalvarez.dev/Agent-Sr-Smith/) · [Código](https://github.com/manu-alvarez/Agent-Sr-Smith) | Generación y exportación de proyectos de agentes con runtime portable, MCP, RAG y orquestación. |
+| Aplicaciones de IA | [LogiSearch](https://manuelalvarez.dev/apps/logisearch/) · [Código](https://github.com/manu-alvarez/LogiSearch) | Herramientas de consulta y preparación de borradores del ámbito logístico; modo texto independiente, sin búsqueda web integrada activa. |
+| Experiencia interactiva | [Dream_OS](https://manuelalvarez.dev/Dream_OS/) · [Código](https://github.com/manu-alvarez/Dream_OS) | Aplicación v4.0.4 de exploración simbólica de sueños, investigación de fuentes y diario local; lectura asistida opcional. |
+| Audio / frontend | [FoZ SoundPro](https://manuelalvarez.dev/FoZ-SoundPro/) · [Código](https://github.com/manu-alvarez/FoZ-SoundPro) | Estudio instrumental v1.8.1 con diseño adaptable, secuenciador, looper y patrones asistidos por IA. |
+| Portfolio | [Portfolio profesional](https://manuelalvarez.dev/) · [Código](https://github.com/manu-alvarez/manu-alvarez.github.io) | Presentación, competencias, CV y catálogo de aplicaciones. |
+
+También puedes abrir [UIEP](https://manuelalvarez.dev/MSB/apps/uiep/) para diseñar, validar y exportar artefactos de IA, y [MSB](https://manuelalvarez.dev/MSB/) como catálogo del ecosistema. Las funciones que dependen de proveedores externos pueden requerir conectividad, una clave propia o cuota disponible.
 
 <details>
-<summary>Explorar 28 repositorios públicos por tema</summary>
+<summary>Explorar los 32 repositorios públicos por tema</summary>
 
-### Sistemas, aplicaciones y servicios
+### Destacados
 
-- [MSBrossAI](https://github.com/manu-alvarez/MSBrossAI)
-- [SERVER-DEV](https://github.com/manu-alvarez/SERVER-DEV)
-- [MSB](https://github.com/manu-alvarez/MSB)
-- [MSBross.me](https://github.com/manu-alvarez/MSBross.me)
+- [manu-alvarez.github.io](https://github.com/manu-alvarez/manu-alvarez.github.io) · [Web](https://manuelalvarez.dev/)
+- [suite-soporte](https://github.com/manu-alvarez/suite-soporte) · [Web](https://manuelalvarez.dev/apps/suite-soporte/)
+- [Agent-Sr-Smith](https://github.com/manu-alvarez/Agent-Sr-Smith) · [Web](https://manuelalvarez.dev/Agent-Sr-Smith/)
+- [LogiSearch](https://github.com/manu-alvarez/LogiSearch) · [Web](https://manuelalvarez.dev/apps/logisearch/)
+- [Dream_OS](https://github.com/manu-alvarez/Dream_OS) · [Web](https://manuelalvarez.dev/Dream_OS/)
+- [FoZ-SoundPro](https://github.com/manu-alvarez/FoZ-SoundPro) · [Web](https://manuelalvarez.dev/FoZ-SoundPro/)
+
+### Aplicaciones y experiencias
+
+- [MSB](https://github.com/manu-alvarez/MSB) · [Web](https://manuelalvarez.dev/MSB/)
+- [CombiPro](https://github.com/manu-alvarez/CombiPro) · [Web](https://manuelalvarez.dev/MSB/apps/combipro/)
+- [TuEnergiaMaya](https://github.com/manu-alvarez/TuEnergiaMaya) · [Web](https://manuelalvarez.dev/TuEnergiaMaya/)
+- [PromptCombo](https://github.com/manu-alvarez/PromptCombo) · [Web](https://manuelalvarez.dev/PromptCombo/)
+- [Mequi3D](https://github.com/manu-alvarez/Mequi3D) · [Web](https://manuelalvarez.dev/Mequi3D/)
+- [CalendarioMaya-ManoElectricaAzul](https://github.com/manu-alvarez/CalendarioMaya-ManoElectricaAzul)
+- [Frecuencia-107](https://github.com/manu-alvarez/Frecuencia-107)
+
+### Herramientas técnicas
+
+- [MCP-agent-memory](https://github.com/manu-alvarez/MCP-agent-memory)
+- [SKILL-skill-forge](https://github.com/manu-alvarez/SKILL-skill-forge)
 - [TaskFlowPro](https://github.com/manu-alvarez/TaskFlowPro)
+- [NexusFlow-Framework](https://github.com/manu-alvarez/NexusFlow-Framework)
 - [LogiTrack-Warehouse-System](https://github.com/manu-alvarez/LogiTrack-Warehouse-System)
-- [LogiSearch](https://github.com/manu-alvarez/LogiSearch)
 - [InfoCool](https://github.com/manu-alvarez/InfoCool)
+- [MOKO-TOOLS](https://github.com/manu-alvarez/MOKO-TOOLS)
+
+### Repositorios de infraestructura y fuentes
+
+- [SERVER-DEV](https://github.com/manu-alvarez/SERVER-DEV)
+- [MSBrossAI](https://github.com/manu-alvarez/MSBrossAI)
+- [MSBross.me](https://github.com/manu-alvarez/MSBross.me) · [Web](https://msbross.me/)
 - [LIVEKIT](https://github.com/manu-alvarez/LIVEKIT)
+
+### Proyectos creativos y personales
+
+- [Tarot-Maya](https://github.com/manu-alvarez/Tarot-Maya)
+- [tarot-rws](https://github.com/manu-alvarez/tarot-rws)
+- [Conspiracy-Projects](https://github.com/manu-alvarez/Conspiracy-Projects)
+- [Edelweiss-Cumple](https://github.com/manu-alvarez/Edelweiss-Cumple)
+- [jartos-de-tu-pelo](https://github.com/manu-alvarez/jartos-de-tu-pelo)
+
+### Referencias de desarrollos anteriores
+
 - [msb-traductor-backend](https://github.com/manu-alvarez/msb-traductor-backend)
 - [IAPutaOS](https://github.com/manu-alvarez/IAPutaOS)
 - [msb-iaputa-backend](https://github.com/manu-alvarez/msb-iaputa-backend)
 
-### IA, automatización y desarrollo
-
-- [MCP-agent-memory](https://github.com/manu-alvarez/MCP-agent-memory)
-- [SKILL-skill-forge](https://github.com/manu-alvarez/SKILL-skill-forge)
-- [PromptCombo](https://github.com/manu-alvarez/PromptCombo)
-- [MOKO-TOOLS](https://github.com/manu-alvarez/MOKO-TOOLS)
-- [Agent-Sr-Smith](https://github.com/manu-alvarez/Agent-Sr-Smith)
-- [NexusFlow-Framework](https://github.com/manu-alvarez/NexusFlow-Framework)
-
-### Calendarios, tarot y exploración personal
-
-- [CalendarioMaya-ManoElectricaAzul](https://github.com/manu-alvarez/CalendarioMaya-ManoElectricaAzul)
-- [TuEnergiaMaya](https://github.com/manu-alvarez/TuEnergiaMaya)
-- [Tarot-Maya](https://github.com/manu-alvarez/Tarot-Maya)
-- [tarot-rws](https://github.com/manu-alvarez/tarot-rws)
-- [Dream_OS](https://github.com/manu-alvarez/Dream_OS)
-
-### Web, música y experiencias interactivas
-
-- [Mequi3D](https://github.com/manu-alvarez/Mequi3D)
-- [FoZ-SoundPro](https://github.com/manu-alvarez/FoZ-SoundPro)
-- [jartos-de-tu-pelo](https://github.com/manu-alvarez/jartos-de-tu-pelo)
-- [Conspiracy-Projects](https://github.com/manu-alvarez/Conspiracy-Projects)
-- [Edelweiss-Cumple](https://github.com/manu-alvarez/Edelweiss-Cumple)
+Los tres repositorios de desarrollos anteriores se conservan como referencia; no se promete un servicio desplegado.
 
 </details>
 
@@ -82,7 +90,9 @@ Formación en SMR y prácticas de sistemas en Codearts Solutions. Mi formación 
 [CV en HTML](Manu.Alvarez-CV.html) · [LinkedIn](https://linkedin.com/in/manu-alvarez-dev) · [GitHub](https://github.com/manu-alvarez)
 
 
-### Revisión de disponibilidad de aplicaciones (24/12/2026)
+### Historial de revisión de disponibilidad (24/12/2026)
+
+Registro histórico, no declaración del estado actual de cada aplicación.
 
 - El catálogo publicado mantiene las 15 aplicaciones, orden y filtros originales y diferencia herramientas locales, laboratorios, conexión externa, clave propia y servicios pausados. Abrir una página no implica que todos sus servicios estén operativos.
 - Auditoría: las 15 rutas públicas, catálogo, CV y entradas de OpenDive/BYOK/Companion respondieron HTTP 200; el DOM del catálogo mostró las 15 etiquetas sin errores ni desbordamiento en 390×844.
@@ -106,3 +116,9 @@ Formación en SMR y prácticas de sistemas en Codearts Solutions. Mi formación 
 - CombiPro premium: agenda pública automática con clave de The Odds API protegida en Worker Free y sin consumo de créditos de calendario; cuatro ligas y UEFA según ventana. Primera consulta real y caché comprobados. Área de cálculo informativo separada, con clave propia; auditoría de porcentajes y retornos hipotéticos. Sin predicción de resultados ni apuestas.
 
 - CombiPro (segunda mejora 24/12): generador naranja principal, mercado 1X2/goles/BTTS según cobertura real, perfiles relativos sin promesas; calendario separado. Servidor de cuotas gratuito (100 créditos/mes de límite compartido) y explicación IA opcional. Fuentes históricas actuales incompletas excluidas. Repositorio canónico [CombiPro](https://github.com/manu-alvarez/CombiPro/tree/main/web). No se efectúan apuestas.
+
+### Actualización de catálogo (27/12/2026)
+
+- Inventario: 32 repositorios públicos; seis destacados en el perfil.
+- Comprobadas 18 rutas de portada por HTTP (14 Pages y cuatro rutas adicionales). La respuesta HTTP correcta no certifica el estado de cada función o proveedor.
+- FoZ SoundPro v1.8.1 y Dream_OS v4.0.4 publicados; los proyectos anteriores de traducción y JartosDTo no están en desarrollo activo. No se han eliminado repositorios ni modificado aplicaciones como parte de esta revisión.
