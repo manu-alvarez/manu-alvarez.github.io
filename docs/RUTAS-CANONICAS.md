@@ -8,7 +8,7 @@ La publicación de rutas limpias genera un artefacto Pages a partir de las fuent
 
 ## Primera migración
 
-| Ruta canónica prevista | Fuente |
+| Ruta canónica publicada | Fuente |
 | --- | --- |
 | /uiep/ | MSB/apps/uiep |
 | /agent-forge/ | MSB/apps/agent-forge |
@@ -28,4 +28,4 @@ La publicación de rutas limpias genera un artefacto Pages a partir de las fuent
 | /linea-cero/ | apps/linea-cero |
 | /radar-l2/ | apps/radar-l2 |
 
-Rutas de acceso privadas (IA personal, OpenBot, OpenWebUI, Edelweiss, Invitaciones, bóveda Frecuencia 107, etc.) se mantienen. No se migra una ruta con información sensible o dependencias no comprobadas. La transición de páginas antiguas a redirecciones se realiza únicamente después de verificar la nueva versión pública, preservando rutas de recursos necesarias y enlaces de instalaciones previas.
+Rutas de acceso privadas (IA personal, OpenBot, OpenWebUI, Edelweiss, Invitaciones, bóveda Frecuencia 107, etc.) se mantienen. No se migra una ruta con información sensible o dependencias no comprobadas. Las 17 rutas se publicaron y verificaron el 28 de diciembre de 2026. Las entradas antiguas redirigen en línea preservando los parámetros y fragmentos; se conservan los recursos para instalaciones previas. El workflow reconstruye al cambiar el portfolio y comprueba diariamente si cambió el repositorio de origen.

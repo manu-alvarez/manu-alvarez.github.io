@@ -6,14 +6,14 @@ Técnico en Sistemas Microinformáticos y Redes. Trabajo con Windows, Linux, mac
 
 | Área | Proyecto | Qué encontrarás |
 | --- | --- | --- |
-| Soporte IT | [Suite de Soporte](https://manuelalvarez.dev/apps/suite-soporte/) · [Código](https://github.com/manu-alvarez/suite-soporte) | Triaje, correlación y resolución asistida de incidencias; recorrido con casos ficticios, aprobación, verificación y cierre. |
+| Soporte IT | [Suite de Soporte](https://manuelalvarez.dev/suite-soporte/) · [Código](https://github.com/manu-alvarez/suite-soporte) | Triaje, correlación y resolución asistida de incidencias; recorrido con casos ficticios, aprobación, verificación y cierre. |
 | Ingeniería de IA | [Agent Sr. Smith](https://manuelalvarez.dev/Agent-Sr-Smith/) · [Código](https://github.com/manu-alvarez/Agent-Sr-Smith) | Generación y exportación de proyectos de agentes con runtime portable, MCP, RAG y orquestación. |
-| Aplicaciones de IA | [LogiSearch](https://manuelalvarez.dev/apps/logisearch/) · [Código](https://github.com/manu-alvarez/LogiSearch) | Herramientas de consulta y preparación de borradores del ámbito logístico; modo texto independiente, sin búsqueda web integrada activa. |
+| Aplicaciones de IA | [LogiSearch](https://manuelalvarez.dev/logisearch/) · [Código](https://github.com/manu-alvarez/LogiSearch) | Herramientas de consulta y preparación de borradores del ámbito logístico; modo texto independiente, sin búsqueda web integrada activa. |
 | Experiencia interactiva | [Dream_OS](https://manuelalvarez.dev/Dream_OS/) · [Código](https://github.com/manu-alvarez/Dream_OS) | Aplicación v4.0.5 de exploración simbólica de sueños, investigación de fuentes y diario local; lectura asistida opcional. |
 | Audio / frontend | [FoZ SoundPro](https://manuelalvarez.dev/FoZ-SoundPro/) · [Código](https://github.com/manu-alvarez/FoZ-SoundPro) | Estudio instrumental v1.9.0 con diseño adaptable y espacio de trabajo compacto, secuenciador, looper y patrones asistidos por IA. |
 | Portfolio | [Portfolio profesional](https://manuelalvarez.dev/) · [Código](https://github.com/manu-alvarez/manu-alvarez.github.io) | Presentación, competencias, CV y catálogo de aplicaciones. |
 
-También puedes abrir [UIEP](https://manuelalvarez.dev/MSB/apps/uiep/) para diseñar, validar y exportar artefactos de IA, y [MSB](https://manuelalvarez.dev/MSB/) como catálogo del ecosistema. Las funciones que dependen de proveedores externos pueden requerir conectividad, una clave propia o cuota disponible.
+También puedes abrir [UIEP](https://manuelalvarez.dev/uiep/) para diseñar, validar y exportar artefactos de IA, y [MSBross](https://msbross.me/) como catálogo del ecosistema. Las funciones que dependen de proveedores externos pueden requerir conectividad, una clave propia o cuota disponible.
 
 <details>
 <summary>Explorar los 29 repositorios públicos por tema</summary>
@@ -21,16 +21,16 @@ También puedes abrir [UIEP](https://manuelalvarez.dev/MSB/apps/uiep/) para dise
 ### Destacados
 
 - [manu-alvarez.github.io](https://github.com/manu-alvarez/manu-alvarez.github.io) · [Web](https://manuelalvarez.dev/)
-- [suite-soporte](https://github.com/manu-alvarez/suite-soporte) · [Web](https://manuelalvarez.dev/apps/suite-soporte/)
+- [suite-soporte](https://github.com/manu-alvarez/suite-soporte) · [Web](https://manuelalvarez.dev/suite-soporte/)
 - [Agent-Sr-Smith](https://github.com/manu-alvarez/Agent-Sr-Smith) · [Web](https://manuelalvarez.dev/Agent-Sr-Smith/)
-- [LogiSearch](https://github.com/manu-alvarez/LogiSearch) · [Web](https://manuelalvarez.dev/apps/logisearch/)
+- [LogiSearch](https://github.com/manu-alvarez/LogiSearch) · [Web](https://manuelalvarez.dev/logisearch/)
 - [Dream_OS](https://github.com/manu-alvarez/Dream_OS) · [Web](https://manuelalvarez.dev/Dream_OS/)
 - [FoZ-SoundPro](https://github.com/manu-alvarez/FoZ-SoundPro) · [Web](https://manuelalvarez.dev/FoZ-SoundPro/)
 
 ### Aplicaciones y experiencias
 
-- [MSB](https://github.com/manu-alvarez/MSB) · [Web](https://manuelalvarez.dev/MSB/)
-- [CombiPro](https://github.com/manu-alvarez/CombiPro) · [Web](https://manuelalvarez.dev/MSB/apps/combipro/)
+- [MSB](https://github.com/manu-alvarez/MSB) · [Catálogo](https://msbross.me/)
+- [CombiPro](https://github.com/manu-alvarez/CombiPro) · [Web](https://manuelalvarez.dev/combipro/)
 - [TuEnergiaMaya](https://github.com/manu-alvarez/TuEnergiaMaya) · [Web](https://manuelalvarez.dev/TuEnergiaMaya/)
 - [PromptCombo](https://github.com/manu-alvarez/PromptCombo) · [Web](https://manuelalvarez.dev/PromptCombo/)
 - [Mequi3D](https://github.com/manu-alvarez/Mequi3D) · [Web](https://manuelalvarez.dev/Mequi3D/)

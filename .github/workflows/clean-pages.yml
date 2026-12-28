@@ -2,21 +2,25 @@ name: Clean route Pages build
 on:
   push:
     branches: [main]
-    paths:
-      - .github/workflows/clean-pages.yml
-      - scripts/build-clean-pages.py
+  schedule:
+    - cron: '15 7 * * *'
   workflow_dispatch:
     inputs:
       publish:
         description: Publish verified artifact to GitHub Pages
         type: boolean
-        default: false
+        default: true
 permissions:
   contents: read
+concurrency:
+  group: clean-pages
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      publish: ${{ steps.decision.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,20 +48,35 @@ jobs:
             apps/combipro
       - name: Assemble and verify clean routes
         run: python3 portfolio/scripts/build-clean-pages.py --portfolio portfolio --msb source-msb --output public
+      - name: Decide whether to publish
+        id: decision
+        env:
+          REQUESTED: ${{ inputs.publish }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          publish=true
+          if [ "$EVENT" = workflow_dispatch ] && [ "$REQUESTED" = false ]; then
+            publish=false
+          elif [ "$EVENT" = schedule ]; then
+            if curl -fsS --max-time 20 https://manuelalvarez.dev/route-manifest.json -o previous-routes.json && python3 -c 'import json; a=json.load(open("previous-routes.json")); b=json.load(open("public/route-manifest.json")); assert a.get("source_revisions") == b.get("source_revisions")'; then
+              publish=false
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
       - name: Save preview
-        if: github.event_name != 'workflow_dispatch' || !inputs.publish
+        if: steps.decision.outputs.publish != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: clean-pages-preview
           path: public/route-manifest.json
           retention-days: 7
       - name: Upload Pages artifact
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: steps.decision.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    if: needs.build.outputs.publish == 'true'
     needs: build
     permissions:
       pages: write

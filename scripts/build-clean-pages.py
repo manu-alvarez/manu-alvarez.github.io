@@ -3,7 +3,7 @@
 The source repositories remain authoritative; only generated deployment files are duplicated.
 Private/personal applications are deliberately not copied or reconfigured.
 """
-import argparse, json, shutil, re
+import argparse, json, shutil, re, subprocess
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
@@ -69,11 +69,30 @@ def main():
                 n=rewrite(s,old)
                 if n!=s:p.write_text(n,encoding='utf-8')
             records.append({'route':f'/{new}/','source':f'{label}/apps/{old}/'})
-    # Compatibility files remain unchanged, until clean routes are live and verified.
-    # Do not expose private routes, credentials, or change any underlying service.
+    # Legacy entry pages redirect online; assets remain available for established links and offline installations.
+    for old,new in ROOT_ROUTES.items():
+        p=dst/'apps'/old/'index.html'
+        data=p.read_text(encoding='utf-8')
+        guard=f"<script>(()=>{{const legacy=['','apps','{old}'].join('/')+'/';const p=location.pathname;if(navigator.onLine!==false&&(p===legacy||p===legacy+'index.html'))location.replace('https://manuelalvarez.dev/{new}/'+location.search+location.hash);}})();</script>"
+        data=re.sub(r'<head[^>]*>',lambda m:m.group()+guard,data,count=1,flags=re.I)
+        p.write_text(data,encoding='utf-8')
+    # Preserve the exact design and application status cards; only update their links.
+    for p in (dst/'portfolio-assets').glob('portfolio-apps-verificadas-v6.js'):
+        data=p.read_text(encoding='utf-8');p.write_text(rewrite(data,''),encoding='utf-8')
+    # Fail closed if obvious private credentials appear in future source revisions.
+    patterns=[r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',
+              r'\b(?:sk-(?:proj-|or-v1-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|gsk_[A-Za-z0-9]{30,}|AIza[A-Za-z0-9_-]{32,}|AKIA[A-Z0-9]{16})\b',
+              r'(?i)\b(?:api[_-]?key|client[_-]?secret|access[_-]?token|password)\s*[:=]\s*["\'][A-Za-z0-9_-]{22,}["\']']
+    for rec in records:
+        for p in (dst/rec['route'].strip('/')).rglob('*'):
+            if p.is_file() and p.suffix.lower() in TEXT|{'.txt','.ts'} and p.stat().st_size<20_000_000:
+                data=p.read_text(encoding='utf-8',errors='ignore')
+                if any(re.search(pattern,data) for pattern in patterns):raise SystemExit(f'Credential-like content: {p.relative_to(dst)}')
+    # Do not expose private routes or change any underlying service.
     missing=[]
     for m in records:check_assets(dst,m['route'].strip('/'),missing)
     if missing:raise SystemExit('Missing required local assets: '+json.dumps(missing,ensure_ascii=False))
-    (dst/'route-manifest.json').write_text(json.dumps({'routes':records},indent=2)+'\n')
+    revisions={label:subprocess.check_output(['git','-C',str(path),'rev-parse','HEAD'],text=True).strip() for label,path in [('portfolio',src),('msb',msb)]}
+    (dst/'route-manifest.json').write_text(json.dumps({'routes':records,'source_revisions':revisions},indent=2)+'\n')
     print(f'{len(records)} clean routes built and checked for local assets')
 if __name__=='__main__':main()
