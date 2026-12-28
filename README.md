@@ -9,14 +9,14 @@ Técnico en Sistemas Microinformáticos y Redes. Trabajo con Windows, Linux, mac
 | Soporte IT | [Suite de Soporte](https://manuelalvarez.dev/apps/suite-soporte/) · [Código](https://github.com/manu-alvarez/suite-soporte) | Triaje, correlación y resolución asistida de incidencias; recorrido con casos ficticios, aprobación, verificación y cierre. |
 | Ingeniería de IA | [Agent Sr. Smith](https://manuelalvarez.dev/Agent-Sr-Smith/) · [Código](https://github.com/manu-alvarez/Agent-Sr-Smith) | Generación y exportación de proyectos de agentes con runtime portable, MCP, RAG y orquestación. |
 | Aplicaciones de IA | [LogiSearch](https://manuelalvarez.dev/apps/logisearch/) · [Código](https://github.com/manu-alvarez/LogiSearch) | Herramientas de consulta y preparación de borradores del ámbito logístico; modo texto independiente, sin búsqueda web integrada activa. |
-| Experiencia interactiva | [Dream_OS](https://manuelalvarez.dev/Dream_OS/) · [Código](https://github.com/manu-alvarez/Dream_OS) | Aplicación v4.0.4 de exploración simbólica de sueños, investigación de fuentes y diario local; lectura asistida opcional. |
-| Audio / frontend | [FoZ SoundPro](https://manuelalvarez.dev/FoZ-SoundPro/) · [Código](https://github.com/manu-alvarez/FoZ-SoundPro) | Estudio instrumental v1.8.1 con diseño adaptable, secuenciador, looper y patrones asistidos por IA. |
+| Experiencia interactiva | [Dream_OS](https://manuelalvarez.dev/Dream_OS/) · [Código](https://github.com/manu-alvarez/Dream_OS) | Aplicación v4.0.5 de exploración simbólica de sueños, investigación de fuentes y diario local; lectura asistida opcional. |
+| Audio / frontend | [FoZ SoundPro](https://manuelalvarez.dev/FoZ-SoundPro/) · [Código](https://github.com/manu-alvarez/FoZ-SoundPro) | Estudio instrumental v1.9.0 con diseño adaptable y espacio de trabajo compacto, secuenciador, looper y patrones asistidos por IA. |
 | Portfolio | [Portfolio profesional](https://manuelalvarez.dev/) · [Código](https://github.com/manu-alvarez/manu-alvarez.github.io) | Presentación, competencias, CV y catálogo de aplicaciones. |
 
 También puedes abrir [UIEP](https://manuelalvarez.dev/MSB/apps/uiep/) para diseñar, validar y exportar artefactos de IA, y [MSB](https://manuelalvarez.dev/MSB/) como catálogo del ecosistema. Las funciones que dependen de proveedores externos pueden requerir conectividad, una clave propia o cuota disponible.
 
 <details>
-<summary>Explorar los 32 repositorios públicos por tema</summary>
+<summary>Explorar los 29 repositorios públicos por tema</summary>
 
 ### Destacados
 
@@ -35,7 +35,8 @@ También puedes abrir [UIEP](https://manuelalvarez.dev/MSB/apps/uiep/) para dise
 - [PromptCombo](https://github.com/manu-alvarez/PromptCombo) · [Web](https://manuelalvarez.dev/PromptCombo/)
 - [Mequi3D](https://github.com/manu-alvarez/Mequi3D) · [Web](https://manuelalvarez.dev/Mequi3D/)
 - [CalendarioMaya-ManoElectricaAzul](https://github.com/manu-alvarez/CalendarioMaya-ManoElectricaAzul)
-- [Frecuencia-107](https://github.com/manu-alvarez/Frecuencia-107)
+- [Frecuencia-107](https://github.com/manu-alvarez/Frecuencia-107) · [Web v1.4.2](https://manuelalvarez.dev/Frecuencia-107/)
+- [Oráculo del No Tiempo](https://manuelalvarez.dev/oraculo/) · Experiencia sensorial publicada
 
 ### Herramientas técnicas
 
@@ -49,9 +50,8 @@ También puedes abrir [UIEP](https://manuelalvarez.dev/MSB/apps/uiep/) para dise
 
 ### Repositorios de infraestructura y fuentes
 
-- [SERVER-DEV](https://github.com/manu-alvarez/SERVER-DEV)
 - [MSBrossAI](https://github.com/manu-alvarez/MSBrossAI)
-- [MSBross.me](https://github.com/manu-alvarez/MSBross.me) · [Web](https://msbross.me/)
+- [MSBross.me](https://msbross.me/) · Sitio público con código de infraestructura de acceso restringido
 - [LIVEKIT](https://github.com/manu-alvarez/LIVEKIT)
 
 ### Proyectos creativos y personales
@@ -66,9 +66,8 @@ También puedes abrir [UIEP](https://manuelalvarez.dev/MSB/apps/uiep/) para dise
 
 - [msb-traductor-backend](https://github.com/manu-alvarez/msb-traductor-backend)
 - [IAPutaOS](https://github.com/manu-alvarez/IAPutaOS)
-- [msb-iaputa-backend](https://github.com/manu-alvarez/msb-iaputa-backend)
 
-Los tres repositorios de desarrollos anteriores se conservan como referencia; no se promete un servicio desplegado.
+Los desarrollos anteriores se conservan como referencia; no se promete un servicio desplegado. El backend histórico y la infraestructura de acceso restringido no se incluyen como repositorios abiertos.
 
 </details>
 
@@ -122,3 +121,8 @@ Registro histórico, no declaración del estado actual de cada aplicación.
 - Inventario: 32 repositorios públicos; seis destacados en el perfil.
 - Comprobadas 18 rutas de portada por HTTP (14 Pages y cuatro rutas adicionales). La respuesta HTTP correcta no certifica el estado de cada función o proveedor.
 - FoZ SoundPro v1.8.1 y Dream_OS v4.0.4 publicados; los proyectos anteriores de traducción y JartosDTo no están en desarrollo activo. No se han eliminado repositorios ni modificado aplicaciones como parte de esta revisión.
+
+### Actualización de catálogo (28/12/2026)
+
+- 29 repositorios públicos y 8 privados. Las webs públicas no dependen de que su código de infraestructura sea público.
+- Dream_OS v4.0.5, FoZ SoundPro v1.9.0 y La Frecuencia 107 v1.4.2. La experiencia sensorial del Oráculo está disponible en su enlace canónico.
