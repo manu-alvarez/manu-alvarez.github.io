@@ -32,20 +32,30 @@ jobs:
           ref: main
           path: source-msb
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            apps/agent-forge
-            apps/agent-builder-pro
-            apps/app-generator
-            apps/msbross
-            apps/multi-agent-orch
-            apps/omnidev-os
-            apps/prompt-generator
-            apps/teringo
-            apps/uiep
-            apps/intercompiler
-            apps/cuadrante-horarios
-            apps/perfume-ean
-            apps/combipro
+            /apps/agent-forge/
+            /apps/agent-builder-pro/
+            /apps/app-generator/
+            /apps/msbross/
+            /apps/multi-agent-orch/
+            /apps/omnidev-os/
+            /apps/prompt-generator/
+            /apps/teringo/
+            /apps/uiep/
+            /apps/intercompiler/
+            /apps/cuadrante-horarios/
+            /apps/perfume-ean/
+            /apps/combipro/
+            /apps/beca-laud/
+            /apps/beca-laud-band/
+            /apps/beca-laud-crm/
+            /apps/livekit-nikolina/
+            /apps/moko-tools/
+            /apps/web-restaurante-atenea/
+            /apps/iaprod-os/
+            !/apps/beca-laud-band/audio/adele.mp3
+            !/apps/beca-laud-band/images/hero-video.mp4
       - name: Assemble and verify clean routes
         run: python3 portfolio/scripts/build-clean-pages.py --portfolio portfolio --msb source-msb --output public
       - name: Decide whether to publish

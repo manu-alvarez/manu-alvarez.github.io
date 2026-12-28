@@ -12,11 +12,26 @@ MSB_ROUTES={
 'msbross':'msbross-chat','multi-agent-orch':'multi-agent-orchestrator','omnidev-os':'omnidev-os',
 'prompt-generator':'promptforge-studio','teringo':'teringo','uiep':'uiep','intercompiler':'intercompiler-3d',
 'cuadrante-horarios':'cuadrante-horarios','perfume-ean':'perfume-ean','combipro':'combipro',
+'beca-laud':'beca-laud','beca-laud-band':'beca-laud-band','beca-laud-crm':'beca-laud-crm',
+'livekit-nikolina':'nikolina','moko-tools':'moko-tools','web-restaurante-atenea':'web-restaurante-atenea','iaprod-os':'iaprod-os',
 }
 ROOT_ROUTES={'logisearch':'logisearch','suite-soporte':'suite-soporte','linea-cero':'linea-cero','radar-l2':'radar-l2'}
 TEXT={'.html','.css','.js','.mjs','.json','.webmanifest','.md','.svg'}
 IGNORED={'source','tests','tools','server','server-calendar','node_modules','.git','.github','.env','.env.local'}
 def ignore(_path,names):return [n for n in names if n in IGNORED or n.startswith('.env.') or n.endswith(('.pem','.key'))]
+# Do not republish media or stored data. Keep existing Beca media at its established source.
+EXISTING_MEDIA={'beca-laud-band':('audio/adele.mp3','images/hero-video.mp4')}
+EXTRA_PUBLIC_ROUTES={'beca-laud','beca-laud-band','beca-laud-crm','livekit-nikolina'}
+STRICT_PUBLIC_FILES={
+    'moko-tools':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-C3oU-EG7.js','assets/index-CN6c-Uut.css'),
+    'web-restaurante-atenea':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png'),
+    'iaprod-os':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-a9bh-qkd.css'),
+}
+def public_app_ignore(source, path, names):
+    ignored=ignore(path,names)
+    if source in EXTRA_PUBLIC_ROUTES:
+        ignored += [n for n in names if Path(n).suffix.lower() in {'.mp3','.mp4','.wav','.webm','.ogg','.m4a','.aac','.flac','.db','.sqlite','.sqlite3','.md'} or n.endswith(('.db-shm','.db-wal','.sqlite-wal','.sqlite-shm'))]
+    return ignored
 def rewrite(s, source):
     # The personal gateway is intentionally not relocated. Its origin and session remain unchanged.
     s=s.replace('../personal-ai/client.mjs','/MSB/apps/personal-ai/client.mjs').replace('../personal-ai/','/MSB/apps/personal-ai/')
@@ -24,6 +39,14 @@ def rewrite(s, source):
         s=s.replace('/MSB/apps/'+old+'/', '/'+new+'/')
     for old,new in ROOT_ROUTES.items():
         s=re.sub(r'(?<!/MSB)/apps/'+re.escape(old)+r'/', '/'+new+'/',s)
+    # Some deployed bundles contain basePath values without a trailing slash.
+    if source=='livekit-nikolina':
+        s=re.sub(r'/MSB/apps/'+re.escape(source)+r'(?=[\\"\'\x60]|$)', '/'+MSB_ROUTES[source],s)
+    # Retain exact original references after the clean route rewrite (no media imported).
+    for rel in EXISTING_MEDIA.get(source,()):
+        original='/MSB/apps/'+source+'/'+rel
+        s=s.replace('/'+MSB_ROUTES[source]+'/'+rel,original).replace('./'+rel,original)
+        s=re.sub(r'(?<![\w/.-])'+re.escape(rel)+r'(?=[\\"\'\x60])', original,s)
     if source=='intercompiler':
         s=s.replace('../../index.html','https://msbross.me/')
     return s
@@ -56,7 +79,18 @@ def main():
             f=base/old;target=dst/new
             if target.exists():raise SystemExit(f'Route collision: {new}')
             if not (f/'index.html').is_file():raise SystemExit(f'Missing source index: {old}')
-            shutil.copytree(f,target,ignore=ignore)
+            if old in STRICT_PUBLIC_FILES:
+                # The IAProd fixed offline page must be merged before building. Fail closed if
+                # an old index references its legacy bundle or backend.
+                if old=='iaprod-os' and re.search(r'<script[^>]+(?:src\s*=|type\s*=\s*["\']module)',(f/'index.html').read_text(encoding='utf-8'),re.I):
+                    raise SystemExit('IAProd fixed static index required; refusing legacy bundle')
+                for rel in STRICT_PUBLIC_FILES[old]:
+                    a=f/rel;b=target/rel
+                    if not a.is_file():raise SystemExit(f'Missing allowlisted asset: {old}/{rel}')
+                    b.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copy2(a,b)
+            else:
+                shutil.copytree(f,target,ignore=lambda path,names:public_app_ignore(old,path,names))
             if old=='combipro':
                 # The browser imports this public validation helper; no server or configuration is exposed.
                 rel=Path('server/explain/explain.mjs')
