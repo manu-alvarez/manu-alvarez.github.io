@@ -1,0 +1,72 @@
+name: Clean route Pages build
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/clean-pages.yml
+      - scripts/build-clean-pages.py
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish verified artifact to GitHub Pages
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: portfolio
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: manu-alvarez/MSB
+          ref: main
+          path: source-msb
+          persist-credentials: false
+          sparse-checkout: |
+            apps/agent-forge
+            apps/agent-builder-pro
+            apps/app-generator
+            apps/msbross
+            apps/multi-agent-orch
+            apps/omnidev-os
+            apps/prompt-generator
+            apps/teringo
+            apps/uiep
+            apps/intercompiler
+            apps/cuadrante-horarios
+            apps/perfume-ean
+            apps/combipro
+      - name: Assemble and verify clean routes
+        run: python3 portfolio/scripts/build-clean-pages.py --portfolio portfolio --msb source-msb --output public
+      - name: Save preview
+        if: github.event_name != 'workflow_dispatch' || !inputs.publish
+        uses: actions/upload-artifact@v4
+        with:
+          name: clean-pages-preview
+          path: public/route-manifest.json
+          retention-days: 7
+      - name: Upload Pages artifact
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
