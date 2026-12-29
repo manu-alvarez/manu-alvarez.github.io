@@ -55,6 +55,7 @@ jobs:
             /apps/web-restaurante-atenea/
             /apps/iaprod-os/
             /apps/traductor-pro/
+            /apps/edelweiss/
             /apps/visual-play/
             /apps/iaputa-os/
             !/apps/beca-laud-band/audio/adele.mp3
