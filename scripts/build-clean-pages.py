@@ -18,14 +18,14 @@ MSB_ROUTES={
 ROOT_ROUTES={'logisearch':'logisearch','suite-soporte':'suite-soporte','linea-cero':'linea-cero','radar-l2':'radar-l2'}
 TEXT={'.html','.css','.js','.mjs','.json','.webmanifest','.md','.svg'}
 IGNORED={'source','tests','tools','server','server-calendar','node_modules','.git','.github','.env','.env.local'}
-def ignore(_path,names):return [n for n in names if n in IGNORED or n.startswith('.env.') or n.endswith(('.pem','.key'))]
+def ignore(_path,names):return [n for n in names if n in IGNORED or n.startswith('.env.') or n.endswith(('.pem','.key','.test.mjs','.test.js','.test.ts')) or n.startswith('test-')]
 # Do not republish media or stored data. Keep existing Beca media at its established source.
 EXISTING_MEDIA={'beca-laud-band':('audio/adele.mp3','images/hero-video.mp4')}
 EXTRA_PUBLIC_ROUTES={'beca-laud','beca-laud-band','beca-laud-crm','livekit-nikolina'}
 STRICT_PUBLIC_FILES={
-    'moko-tools':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-C3oU-EG7.js','assets/index-CN6c-Uut.css'),
+    'moko-tools':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-BjhBPKZ0.js','assets/index-D1pmckTj.css'),
     'web-restaurante-atenea':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png'),
-    'iaprod-os':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-a9bh-qkd.css'),
+    'iaprod-os':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-a9bh-qkd.css','chat.mjs','free-text.mjs','public-assist.mjs'),
 }
 def public_app_ignore(source, path, names):
     ignored=ignore(path,names)
@@ -80,10 +80,13 @@ def main():
             if target.exists():raise SystemExit(f'Route collision: {new}')
             if not (f/'index.html').is_file():raise SystemExit(f'Missing source index: {old}')
             if old in STRICT_PUBLIC_FILES:
-                # The IAProd fixed offline page must be merged before building. Fail closed if
-                # an old index references its legacy bundle or backend.
-                if old=='iaprod-os' and re.search(r'<script[^>]+(?:src\s*=|type\s*=\s*["\']module)',(f/'index.html').read_text(encoding='utf-8'),re.I):
-                    raise SystemExit('IAProd fixed static index required; refusing legacy bundle')
+                # IAProd permits only the explicitly reviewed static chat module. The
+                # historical remote bundle and PHP backend remain excluded.
+                if old=='iaprod-os':
+                    data=(f/'index.html').read_text(encoding='utf-8')
+                    scripts=re.findall(r'<script[^>]+src\s*=\s*["\']([^"\']+)["\']',data,re.I)
+                    if scripts!=['./chat.mjs'] or 'api.php' in data or 'assets/index-' in ' '.join(scripts):
+                        raise SystemExit('IAProd approved chat module required; refusing legacy bundle')
                 for rel in STRICT_PUBLIC_FILES[old]:
                     a=f/rel;b=target/rel
                     if not a.is_file():raise SystemExit(f'Missing allowlisted asset: {old}/{rel}')
