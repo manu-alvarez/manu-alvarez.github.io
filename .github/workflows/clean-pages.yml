@@ -54,6 +54,9 @@ jobs:
             /apps/moko-tools/
             /apps/web-restaurante-atenea/
             /apps/iaprod-os/
+            /apps/traductor-pro/
+            /apps/visual-play/
+            /apps/iaputa-os/
             !/apps/beca-laud-band/audio/adele.mp3
             !/apps/beca-laud-band/images/hero-video.mp4
       - name: Assemble and verify clean routes

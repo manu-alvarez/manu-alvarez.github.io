@@ -13,7 +13,7 @@ MSB_ROUTES={
 'prompt-generator':'promptforge-studio','teringo':'teringo','uiep':'uiep','intercompiler':'intercompiler-3d',
 'cuadrante-horarios':'cuadrante-horarios','perfume-ean':'perfume-ean','combipro':'combipro',
 'beca-laud':'beca-laud','beca-laud-band':'beca-laud-band','beca-laud-crm':'beca-laud-crm',
-'livekit-nikolina':'nikolina','moko-tools':'moko-tools','web-restaurante-atenea':'web-restaurante-atenea','iaprod-os':'iaprod-os',
+'traductor-pro':'traductor-pro','visual-play':'visual-play','iaputa-os':'iaputa-os','livekit-nikolina':'nikolina','moko-tools':'moko-tools','web-restaurante-atenea':'web-restaurante-atenea','iaprod-os':'iaprod-os',
 }
 ROOT_ROUTES={'logisearch':'logisearch','suite-soporte':'suite-soporte','linea-cero':'linea-cero','radar-l2':'radar-l2'}
 TEXT={'.html','.css','.js','.mjs','.json','.webmanifest','.md','.svg'}
@@ -25,7 +25,10 @@ EXTRA_PUBLIC_ROUTES={'beca-laud','beca-laud-band','beca-laud-crm','livekit-nikol
 STRICT_PUBLIC_FILES={
     'moko-tools':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-BjhBPKZ0.js','assets/index-D1pmckTj.css'),
     'web-restaurante-atenea':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png'),
-    'iaprod-os':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-a9bh-qkd.css','chat.mjs','free-text.mjs','public-assist.mjs'),
+    'iaprod-os':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-a9bh-qkd.css','chat.mjs','free-text.mjs','public-assist.mjs','media-core.mjs','media-ui.mjs','repo-core.mjs','repo-ui.mjs','legacy-iaputa.html'),
+    'traductor-pro':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/html2canvas-C5csDpiL.js','assets/index-BcLUkzEo.css','assets/index-DAGhId3g.js','assets/index.es-BoAlerAu.js','assets/pdf-DzuS52Yh.js','assets/pdf.worker.min-Brf-VDoC.js','assets/pdf.worker.min-CIqJB0yW.mjs','assets/purify-Bx5ITnn8.js','assets/src-BB3QVFxx.js'),
+    'visual-play':('index.html','play.js','style.css'),
+    'iaputa-os':('index.html',),
 }
 def public_app_ignore(source, path, names):
     ignored=ignore(path,names)
