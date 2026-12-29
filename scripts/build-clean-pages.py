@@ -25,7 +25,7 @@ EXTRA_PUBLIC_ROUTES={'beca-laud','beca-laud-band','beca-laud-crm','livekit-nikol
 STRICT_PUBLIC_FILES={
     'moko-tools':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-BjhBPKZ0.js','assets/index-D1pmckTj.css'),
     'web-restaurante-atenea':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png'),
-    'iaprod-os':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-a9bh-qkd.css','chat.mjs','free-text.mjs','public-assist.mjs','media-core.mjs','media-ui.mjs','repo-core.mjs','repo-ui.mjs','legacy-iaputa.html'),
+    'iaprod-os':('index.html','vite.svg','assets/index-FhgJxcMZ.js','assets/index-YIxxYANs.css'),
     'traductor-pro':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/html2canvas-C5csDpiL.js','assets/index-BcLUkzEo.css','assets/index-DAGhId3g.js','assets/index.es-BoAlerAu.js','assets/pdf-DzuS52Yh.js','assets/pdf.worker.min-Brf-VDoC.js','assets/pdf.worker.min-CIqJB0yW.mjs','assets/purify-Bx5ITnn8.js','assets/src-BB3QVFxx.js'),
     'edelweiss':('index.html',),
     'visual-play':('index.html',),
@@ -84,13 +84,13 @@ def main():
             if target.exists():raise SystemExit(f'Route collision: {new}')
             if not (f/'index.html').is_file():raise SystemExit(f'Missing source index: {old}')
             if old in STRICT_PUBLIC_FILES:
-                # IAProd permits only the explicitly reviewed static chat module. The
-                # historical remote bundle and PHP backend remain excluded.
+                # IAProd permits only the reviewed original orbital frontend artifact.
+                # Private backend, historical copies and credentials remain excluded.
                 if old=='iaprod-os':
                     data=(f/'index.html').read_text(encoding='utf-8')
                     scripts=re.findall(r'<script[^>]+src\s*=\s*["\']([^"\']+)["\']',data,re.I)
-                    if scripts!=['./chat.mjs'] or 'api.php' in data or 'assets/index-' in ' '.join(scripts):
-                        raise SystemExit('IAProd approved chat module required; refusing legacy bundle')
+                    if scripts!=['./assets/index-FhgJxcMZ.js'] or 'api.php' in data or 'chat.mjs' in data:
+                        raise SystemExit('IAProd verified original orbital frontend required; refusing legacy bundle')
                 for rel in STRICT_PUBLIC_FILES[old]:
                     a=f/rel;b=target/rel
                     if not a.is_file():raise SystemExit(f'Missing allowlisted asset: {old}/{rel}')
