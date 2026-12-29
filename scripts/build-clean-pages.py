@@ -13,7 +13,7 @@ MSB_ROUTES={
 'prompt-generator':'promptforge-studio','teringo':'teringo','uiep':'uiep','intercompiler':'intercompiler-3d',
 'cuadrante-horarios':'cuadrante-horarios','perfume-ean':'perfume-ean','combipro':'combipro',
 'beca-laud':'beca-laud','beca-laud-band':'beca-laud-band','beca-laud-crm':'beca-laud-crm',
-'traductor-pro':'traductor-pro','edelweiss':'edelweiss','visual-play':'visual-play','iaputa-os':'iaputa-os','livekit-nikolina':'nikolina','moko-tools':'moko-tools','web-restaurante-atenea':'web-restaurante-atenea','iaprod-os':'iaprod-os',
+'traductor-pro':'traductor-pro','taskflow':'taskflow','edelweiss':'edelweiss','visual-play':'visual-play','iaputa-os':'iaputa-os','livekit-nikolina':'nikolina','moko-tools':'moko-tools','web-restaurante-atenea':'web-restaurante-atenea','iaprod-os':'iaprod-os',
 }
 ROOT_ROUTES={'logisearch':'logisearch','suite-soporte':'suite-soporte','linea-cero':'linea-cero','radar-l2':'radar-l2'}
 TEXT={'.html','.css','.js','.mjs','.json','.webmanifest','.md','.svg'}
@@ -23,11 +23,12 @@ def ignore(_path,names):return [n for n in names if n in IGNORED or n.startswith
 EXISTING_MEDIA={'beca-laud-band':('audio/adele.mp3','images/hero-video.mp4')}
 EXTRA_PUBLIC_ROUTES={'beca-laud','beca-laud-band','beca-laud-crm','livekit-nikolina'}
 STRICT_PUBLIC_FILES={
-    'moko-tools':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/index-BjhBPKZ0.js','assets/index-D1pmckTj.css'),
+    'moko-tools':('404.html','404/index.html','_next/static/chunks/117-fd60882b0bbf8903.js','_next/static/chunks/48-c3d104e4c559d89b.js','_next/static/chunks/app/_not-found/page-221ef7203edcd7a2.js','_next/static/chunks/app/layout-a34c33dd5aab1fb8.js','_next/static/chunks/app/page-6f5ad4f78b6662d5.js','_next/static/chunks/fd9d1056-b11b2651f33aae7f.js','_next/static/chunks/framework-aec844d2ccbe7592.js','_next/static/chunks/main-5f40ce4ff767292d.js','_next/static/chunks/main-app-0b7d1f0dd91b901a.js','_next/static/chunks/pages/_app-72b849fbd24ac258.js','_next/static/chunks/pages/_error-7ba65e1336b92748.js','_next/static/chunks/polyfills-42372ed130431b0a.js','_next/static/chunks/webpack-2f0da4ed94dc405e.js','_next/static/css/dec15e39af7d1fea.css','_next/static/media/247f518b374dfebf-s.woff2','_next/static/media/586e57b3d60ee73a-s.p.woff2','_next/static/media/5d8150c9c1980af3-s.woff2','_next/static/media/67d05234e2c78330-s.woff2','_next/static/media/ab9845246b4c52db-s.woff2','_next/static/media/cf0b9ca3797ca3ed-s.woff2','_next/static/media/df744196b66eb53f-s.woff2','_next/static/w5hNU_umQmLlXEH1s9uNA/_buildManifest.js','_next/static/w5hNU_umQmLlXEH1s9uNA/_ssgManifest.js','data/tools.json','favicon.svg','index.html','index.txt','manifest.json','og-image.png','sw.js'),
     'web-restaurante-atenea':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png'),
     'iaprod-os':('index.html','vite.svg','assets/index-FhgJxcMZ.js','assets/index-YIxxYANs.css'),
     'traductor-pro':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/html2canvas-C5csDpiL.js','assets/index-BcLUkzEo.css','assets/index-DAGhId3g.js','assets/index.es-BoAlerAu.js','assets/pdf-DzuS52Yh.js','assets/pdf.worker.min-Brf-VDoC.js','assets/pdf.worker.min-CIqJB0yW.mjs','assets/purify-Bx5ITnn8.js','assets/src-BB3QVFxx.js','assets/index-BrY3HwHf.js','assets/src-CjrcU2CU.js','assets/purify-Dy-ryIL1.js','assets/index.es-ICRokopD.js','assets/html2canvas-ByoogVOc.js','assets/pdf-k2UDwKNI.js'),
     'perfume-ean':('index.html',),
+    'taskflow':('assets/index-Bjk86rUe.css','assets/index-DFr0GoqX.js','index.html','taskflow-icon.svg'),
     'edelweiss':('index.html',),
     'visual-play':('index.html',),
     'iaputa-os':('index.html',),
