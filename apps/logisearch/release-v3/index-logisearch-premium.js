@@ -528,12 +528,11 @@ function useLogiAvailability(){const [availability,setAvailability]=(0,K.useStat
 function LogiPremiumHome({onSelect,query,onQuery,onSearch,loading,availability,homeTab,onHomeTab}){
 const [filter,setFilter]=(0,K.useState)("");
 const [category,setCategory]=(0,K.useState)("Cálculo y operación");
-const [estimateOpen,setEstimateOpen]=(0,K.useState)(false);
 const norm=lsNormalize(filter);
 const groups=lsGroups.map(g=>({...g,tools:g.tools.map(([id,desc,status])=>[id,id==="route"&&availability?.[2]?"Planificación y fuentes web":desc,["route","expert","general"].includes(id)?lsWebStatus(availability):status]).filter(([id,desc,status])=>{let tool=lY.find(x=>x.id===id);return !norm||lsNormalize([tool.label,desc,status,g.title].join(" ")).includes(norm)})})).filter(g=>g.tools.length);
 const visible=norm?groups:groups.filter(g=>g.title===category);
 const open=id=>id==="text-only"?window.location.assign("./texto.html"):onSelect(id);
-const choose=g=>{setCategory(g);setFilter("");setEstimateOpen(false);onHomeTab("operations")};
+const choose=g=>{setCategory(g);setFilter("");onHomeTab("operations")};
 const tools=[["route","Planificar ruta"],["container","Seguir contenedor"],["cbm","Planificar carga"],["expert","Consulta técnica"]];
 const status=(0,q.jsxs)("div",{className:"ls-live-indicator","aria-live":"polite",children:[
 (0,q.jsx)("i",{className:availability?.[2]?"ls-status-ok":"ls-status-idle","aria-hidden":true}),
@@ -564,7 +563,7 @@ status,
 return (0,q.jsxs)("main",{className:"ls-operations-screen",id:"ls-herramientas",children:[
 (0,q.jsxs)("header",{className:"ls-operations-heading",children:[
 (0,q.jsx)("div",{children:(0,q.jsxs)("div",{children:[(0,q.jsx)("h1",{children:"Operaciones"}),(0,q.jsx)("p",{children:"Selecciona la herramienta que necesitas."})]})}),
-(0,q.jsxs)("div",{className:"ls-tool-filter",children:[(0,q.jsx)(LogiPremiumIcon,{Icon:Px}),(0,q.jsx)("label",{className:"ls-sr",htmlFor:"ls-filter",children:"Filtrar herramientas"}),(0,q.jsx)("input",{id:"ls-filter",type:"search",placeholder:"Filtrar herramientas",value:filter,onChange:ev=>{setFilter(ev.target.value);setEstimateOpen(false)},autoComplete:"off"}),filter&&(0,q.jsx)("button",{type:"button",className:"ls-clear","aria-label":"Limpiar filtro",onClick:()=>setFilter(""),children:"×"})]})]}),
+(0,q.jsxs)("div",{className:"ls-tool-filter",children:[(0,q.jsx)(LogiPremiumIcon,{Icon:Px}),(0,q.jsx)("label",{className:"ls-sr",htmlFor:"ls-filter",children:"Filtrar herramientas"}),(0,q.jsx)("input",{id:"ls-filter",type:"search",placeholder:"Filtrar herramientas",value:filter,onChange:ev=>{setFilter(ev.target.value)},autoComplete:"off"}),filter&&(0,q.jsx)("button",{type:"button",className:"ls-clear","aria-label":"Limpiar filtro",onClick:()=>setFilter(""),children:"×"})]})]}),
 (0,q.jsxs)("div",{className:"ls-operations-body",children:[
 (0,q.jsx)("nav",{className:"ls-operations-categories","aria-label":"Flujos de operación",children:[lsGroups[1],lsGroups[2],lsGroups[0]].map(g=>(0,q.jsxs)("button",{type:"button","aria-pressed":!norm&&category===g.title,onClick:()=>choose(g.title),children:[(0,q.jsx)(LogiPremiumIcon,{Icon:g.icon}),(0,q.jsx)("span",{children:g.title})]},g.title))}),
 (0,q.jsxs)("section",{className:"ls-operations-list","aria-label":"Herramientas disponibles",children:[
@@ -572,11 +571,7 @@ return (0,q.jsxs)("main",{className:"ls-operations-screen",id:"ls-herramientas",
 visible.length?(0,q.jsx)("div",{className:"ls-tool-groups",children:visible.map(g=>(0,q.jsxs)("section",{className:"ls-tool-group","aria-label":g.title,children:[
 norm&&(0,q.jsx)("h3",{className:"ls-result-group-title",children:g.title}),
 (0,q.jsx)("div",{className:"ls-tool-list",children:g.tools.map(([id,desc,status])=>{const tool=lY.find(x=>x.id===id);const paused=status.includes("pausa")||status.includes("Pausa");return (0,q.jsxs)("button",{type:"button",className:"ls-tool-row"+(paused?" ls-row-paused":""),onClick:()=>open(id),children:[(0,q.jsx)(LogiPremiumIcon,{Icon:tool.icon}),(0,q.jsxs)("span",{className:"ls-tool-copy",children:[(0,q.jsx)("strong",{children:tool.label}),(0,q.jsx)("small",{children:desc})]}),(0,q.jsx)("span",{className:"ls-tag"+(paused?" ls-tag-paused":status==="Externo"?" ls-tag-external":""),children:status}),(0,q.jsx)("span",{className:"ls-chevron","aria-hidden":true,children:"›"})]},id)})})
-]},g.title))}):(0,q.jsxs)("div",{className:"ls-empty",role:"status",children:["No hay herramientas con ese nombre. ",(0,q.jsx)("button",{type:"button",onClick:()=>setFilter(""),children:"Ver todas"})]}),
-!norm&&category==="Cálculo y operación"&&(0,q.jsxs)("div",{className:"ls-estimate-link",children:[
-(0,q.jsxs)("button",{type:"button","aria-expanded":estimateOpen,onClick:()=>setEstimateOpen(v=>!v),children:[(0,q.jsx)(LogiPremiumIcon,{Icon:cx}),"Estimador orientativo de fletes",(0,q.jsx)("span",{children:estimateOpen?"Cerrar":"Abrir"})]}),
-estimateOpen&&(0,q.jsxs)("section",{className:"ls-calc",children:[(0,q.jsx)("p",{className:"ls-calc-note",children:"Cálculo orientativo con valores de referencia incorporados. No son tarifas actuales ni ofertas de transportistas."}),(0,q.jsx)(qJ,{defaultMode:"mar"})]})
-]})
+]},g.title))}):(0,q.jsxs)("div",{className:"ls-empty",role:"status",children:["No hay herramientas con ese nombre. ",(0,q.jsx)("button",{type:"button",onClick:()=>setFilter(""),children:"Ver todas"})]})
 ]})
 ]})
 ]})
