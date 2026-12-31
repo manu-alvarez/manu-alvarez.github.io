@@ -34,11 +34,12 @@ STRICT_PUBLIC_FILES={
     'visual-play':('index.html',),
     'iaputa-os':('index.html',),
 }
-# Exactly the two reviewed original IAProd Orb builds. Select the complete
+# Exactly the reviewed original IAProd Orb builds. Select the complete
 # JS/CSS pair referenced by HTML; never copy unrelated historical bundles.
 IAPROD_REVIEWED_PAIRS={
     ('./assets/index-FhgJxcMZ.js','./assets/index-YIxxYANs.css'),
     ('./assets/index-BsOFzchQ.js','./assets/index-BsoirBS0.css'),
+    ('./assets/index-o7K8HEIX.js','./assets/index-CbQImQ18.css'),
 }
 def iaprod_runtime_files(data):
     scripts=re.findall(r'<script[^>]+src\s*=\s*["\']([^"\']+)["\']',data,re.I)
