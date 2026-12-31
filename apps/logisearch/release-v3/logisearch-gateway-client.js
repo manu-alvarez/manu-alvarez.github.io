@@ -1,3 +1,4 @@
+import {routedText,ownerTextAvailable,inferTextProfile} from "./auto-text-router.mjs?v=20261231.focus7";
 import { groundedAnswer } from './grounding.mjs';
 import { saveResult,openSaved } from './saved.mjs';
 export { saveResult,openSaved };
@@ -72,14 +73,22 @@ async function authorized(action,payload){
   session=undefined;return await fetchJson('/'+action,payload,await beginSession());
  }
 }
+export async function effectiveTextAvailability(profile='simple'){
+ if(await ownerTextAvailable(profile))return;
+ return assertAvailability('generate');
+}
+async function autoGenerate(prompt,profile){
+ return routedText(profile,prompt,async payload=>{await assertAvailability('generate');return authorized('generate',payload);});
+}
 export async function gateway(action,payload){
  if(action==='answer'){
   await assertAvailability('search');
-  const result=await groundedAnswer(authorized,payload);
+  const result=await groundedAnswer((action,value)=>action==='generate'?autoGenerate(value.prompt,'evidence'):authorized(action,value),payload);
   await saveResult({kind:'search',label:payload.query,body:result.text});
   return result;
  }
  if(!Object.hasOwn(fields,action)||typeof payload?.[fields[action]]!=='string')throw Error('Solicitud no válida.');
+ if(action==='generate')return autoGenerate(payload.prompt,payload.profile??inferTextProfile(payload.prompt));
  await assertAvailability(action);
  if(action==='image'){
   const blob=await authorized(action,{prompt:payload.prompt});
