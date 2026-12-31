@@ -25,7 +25,7 @@ EXTRA_PUBLIC_ROUTES={'beca-laud','beca-laud-band','beca-laud-crm','livekit-nikol
 STRICT_PUBLIC_FILES={
     'moko-tools':('404.html','404/index.html','_next/static/chunks/117-fd60882b0bbf8903.js','_next/static/chunks/48-c3d104e4c559d89b.js','_next/static/chunks/app/_not-found/page-221ef7203edcd7a2.js','_next/static/chunks/app/layout-a34c33dd5aab1fb8.js','_next/static/chunks/app/page-6f5ad4f78b6662d5.js','_next/static/chunks/fd9d1056-b11b2651f33aae7f.js','_next/static/chunks/framework-aec844d2ccbe7592.js','_next/static/chunks/main-5f40ce4ff767292d.js','_next/static/chunks/main-app-0b7d1f0dd91b901a.js','_next/static/chunks/pages/_app-72b849fbd24ac258.js','_next/static/chunks/pages/_error-7ba65e1336b92748.js','_next/static/chunks/polyfills-42372ed130431b0a.js','_next/static/chunks/webpack-2f0da4ed94dc405e.js','_next/static/css/dec15e39af7d1fea.css','_next/static/media/247f518b374dfebf-s.woff2','_next/static/media/586e57b3d60ee73a-s.p.woff2','_next/static/media/5d8150c9c1980af3-s.woff2','_next/static/media/67d05234e2c78330-s.woff2','_next/static/media/ab9845246b4c52db-s.woff2','_next/static/media/cf0b9ca3797ca3ed-s.woff2','_next/static/media/df744196b66eb53f-s.woff2','_next/static/w5hNU_umQmLlXEH1s9uNA/_buildManifest.js','_next/static/w5hNU_umQmLlXEH1s9uNA/_ssgManifest.js','data/tools.json','favicon.svg','index.html','index.txt','manifest.json','og-image.png','sw.js'),
     'web-restaurante-atenea':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png'),
-    'iaprod-os':('index.html','vite.svg','assets/index-FhgJxcMZ.js','assets/index-YIxxYANs.css'),
+    'iaprod-os':('index.html','vite.svg'),
     'traductor-pro':('index.html','favicon.svg','favicon.ico','apple-touch-icon.png','assets/html2canvas-C5csDpiL.js','assets/index-BcLUkzEo.css','assets/index-DAGhId3g.js','assets/index.es-BoAlerAu.js','assets/pdf-DzuS52Yh.js','assets/pdf.worker.min-Brf-VDoC.js','assets/pdf.worker.min-CIqJB0yW.mjs','assets/purify-Bx5ITnn8.js','assets/src-BB3QVFxx.js','assets/index-BrY3HwHf.js','assets/src-CjrcU2CU.js','assets/purify-Dy-ryIL1.js','assets/index.es-ICRokopD.js','assets/html2canvas-ByoogVOc.js','assets/pdf-k2UDwKNI.js'),
     'perfume-ean':('index.html',),
     'taskflow':('assets/index-Bjk86rUe.css','assets/index-DFr0GoqX.js','index.html','taskflow-icon.svg'),
@@ -34,6 +34,18 @@ STRICT_PUBLIC_FILES={
     'visual-play':('index.html',),
     'iaputa-os':('index.html',),
 }
+# Exactly the two reviewed original IAProd Orb builds. Select the complete
+# JS/CSS pair referenced by HTML; never copy unrelated historical bundles.
+IAPROD_REVIEWED_PAIRS={
+    ('./assets/index-FhgJxcMZ.js','./assets/index-YIxxYANs.css'),
+    ('./assets/index-BsOFzchQ.js','./assets/index-BsoirBS0.css'),
+}
+def iaprod_runtime_files(data):
+    scripts=re.findall(r'<script[^>]+src\s*=\s*["\']([^"\']+)["\']',data,re.I)
+    styles=re.findall(r'<link[^>]+href\s*=\s*["\']([^"\']+\.css)["\']',data,re.I)
+    if len(scripts)!=1 or len(styles)!=1 or (scripts[0],styles[0]) not in IAPROD_REVIEWED_PAIRS or 'api.php' in data or 'chat.mjs' in data:
+        raise SystemExit('IAProd verified original orbital frontend required; refusing legacy bundle')
+    return STRICT_PUBLIC_FILES['iaprod-os']+(scripts[0][2:],styles[0][2:])
 def public_app_ignore(source, path, names):
     ignored=ignore(path,names)
     if source in EXTRA_PUBLIC_ROUTES:
@@ -89,12 +101,10 @@ def main():
             if old in STRICT_PUBLIC_FILES:
                 # IAProd permits only the reviewed original orbital frontend artifact.
                 # Private backend, historical copies and credentials remain excluded.
+                files=STRICT_PUBLIC_FILES[old]
                 if old=='iaprod-os':
-                    data=(f/'index.html').read_text(encoding='utf-8')
-                    scripts=re.findall(r'<script[^>]+src\s*=\s*["\']([^"\']+)["\']',data,re.I)
-                    if scripts!=['./assets/index-FhgJxcMZ.js'] or 'api.php' in data or 'chat.mjs' in data:
-                        raise SystemExit('IAProd verified original orbital frontend required; refusing legacy bundle')
-                for rel in STRICT_PUBLIC_FILES[old]:
+                    files=iaprod_runtime_files((f/'index.html').read_text(encoding='utf-8'))
+                for rel in files:
                     a=f/rel;b=target/rel
                     if not a.is_file():raise SystemExit(f'Missing allowlisted asset: {old}/{rel}')
                     b.parent.mkdir(parents=True,exist_ok=True)
