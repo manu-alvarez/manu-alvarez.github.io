@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {checkContainerCode} from '../release-v3/container-check.mjs';
+test('ISO 6346 CSQU3054383 valid; normalization and wrong checksum',()=>{assert.equal(checkContainerCode('CSQU3054383').valid,true);assert.equal(checkContainerCode('csqu-305438 3').valid,true);assert.deepEqual(checkContainerCode('CSQU3054384'),{code:'CSQU3054384',format:true,valid:false,expected:3})});
+test('length alone and invalid category are not proof of BIC format',()=>{for(const r of ['12345678901','CSQA3054383','CSQU305438','CSQU305438!3'])assert.equal(checkContainerCode(r).format,false)});

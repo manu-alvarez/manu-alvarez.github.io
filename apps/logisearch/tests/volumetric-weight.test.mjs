@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {calculateVolumetric} from '../release-v3/volumetric-weight.mjs';
+const request={length:60,width:40,height:50,unit:'cm',pieces:2,mass:10,factor:5000,factorUnit:'divisor'};
+test('divisor editable, 0.24 m3, 20 kg real, 48 kg volumétrico/facturable',()=>{const r=calculateVolumetric(request);assert.ok(Math.abs(r.volume-.24)<1e-10);assert.equal(r.actual,20);assert.ok(Math.abs(r.volumetric-48)<1e-10);assert.ok(Math.abs(r.chargeable-48)<1e-10)});
+test('units and density equivalent, greater actual weight selected',()=>{const r=calculateVolumetric({...request,length:'0,6',width:'0,4',height:'0,5',unit:'m',mass:30,factor:200,factorUnit:'density'});assert.equal(r.actual,60);assert.equal(r.chargeable,60);assert.ok(Math.abs(r.volumetric-48)<1e-10)});
+test('reject invalid divisor, negative, fractional count, unknown units, blank',()=>{for(const bad of [{factor:0},{length:-1},{pieces:1.5},{unit:'x'},{mass:''}])assert.throws(()=>calculateVolumetric({...request,...bad}));});
