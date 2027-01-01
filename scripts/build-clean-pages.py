@@ -43,6 +43,7 @@ IAPROD_REVIEWED_PAIRS={
     ('./assets/index-BrgYbA5Q.js','./assets/index-D65PWNl_.css'),
     ('./assets/index-CurTTgBX.js','./assets/index-bCfDCKON.css'),
     ('./assets/index-RDKbkjgS.js','./assets/index-Dq94aUUn.css'),
+    ('./assets/index-cj8m6x7t.js','./assets/index-Dq94aUUn.css'),
 }
 def iaprod_runtime_files(data):
     scripts=re.findall(r'<script[^>]+src\s*=\s*["\']([^"\']+)["\']',data,re.I)
