@@ -3,7 +3,7 @@
 The source repositories remain authoritative; only generated deployment files are duplicated.
 Private/personal applications are deliberately not copied or reconfigured.
 """
-import argparse, json, shutil, re, subprocess
+import argparse, json, shutil, re, subprocess, hashlib
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
@@ -45,13 +45,17 @@ IAPROD_REVIEWED_PAIRS={
     ('./assets/index-RDKbkjgS.js','./assets/index-Dq94aUUn.css'),
     ('./assets/index-cj8m6x7t.js','./assets/index-Dq94aUUn.css'),
     ('./assets/index-C7SCi9Id.js','./assets/index-Dq94aUUn.css'),
+    ('./assets/index-B_AM_cWn.js','./assets/index-Dq94aUUn.css'),
 }
 def iaprod_runtime_files(data):
     scripts=re.findall(r'<script[^>]+src\s*=\s*["\']([^"\']+)["\']',data,re.I)
     styles=re.findall(r'<link[^>]+href\s*=\s*["\']([^"\']+\.css)["\']',data,re.I)
     if len(scripts)!=1 or len(styles)!=1 or (scripts[0],styles[0]) not in IAPROD_REVIEWED_PAIRS or 'api.php' in data or 'chat.mjs' in data:
         raise SystemExit('IAProd verified original orbital frontend required; refusing legacy bundle')
-    return STRICT_PUBLIC_FILES['iaprod-os']+(scripts[0][2:],styles[0][2:])
+    files = STRICT_PUBLIC_FILES['iaprod-os']+(scripts[0][2:],styles[0][2:])
+    if scripts[0]=='./assets/index-B_AM_cWn.js':
+        files += ('downloads/iaprod-personal-companion-20270102-2d795900.zip',)
+    return files
 def public_app_ignore(source, path, names):
     ignored=ignore(path,names)
     if source in EXTRA_PUBLIC_ROUTES:
@@ -113,6 +117,7 @@ def main():
                 for rel in files:
                     a=f/rel;b=target/rel
                     if not a.is_file():raise SystemExit(f'Missing allowlisted asset: {old}/{rel}')
+                    if old=='iaprod-os' and rel=='downloads/iaprod-personal-companion-20270102-2d795900.zip' and hashlib.sha256(a.read_bytes()).hexdigest()!='2d7959005383478e4138a8bb9046790e37106b5a6b1fc91ca6a6400dbb3226b3':raise SystemExit('IAProd companion checksum mismatch')
                     b.parent.mkdir(parents=True,exist_ok=True)
                     shutil.copy2(a,b)
             else:
