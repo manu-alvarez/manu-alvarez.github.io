@@ -48,6 +48,7 @@ IAPROD_REVIEWED_PAIRS={
     ('./assets/index-B_AM_cWn.js','./assets/index-Dq94aUUn.css'),
     ('./assets/index-D4dlVmWP.js','./assets/index-Dq94aUUn.css'),
     ('./assets/index-CMhWtA2j.js','./assets/index-Dq94aUUn.css'),
+    ('./assets/index-DAb7AoZp.js','./assets/index-Dq94aUUn.css'),
 }
 def iaprod_runtime_files(data):
     scripts=re.findall(r'<script[^>]+src\s*=\s*["\']([^"\']+)["\']',data,re.I)
@@ -55,7 +56,7 @@ def iaprod_runtime_files(data):
     if len(scripts)!=1 or len(styles)!=1 or (scripts[0],styles[0]) not in IAPROD_REVIEWED_PAIRS or 'api.php' in data or 'chat.mjs' in data:
         raise SystemExit('IAProd verified original orbital frontend required; refusing legacy bundle')
     files = STRICT_PUBLIC_FILES['iaprod-os']+(scripts[0][2:],styles[0][2:])
-    if scripts[0] in {'./assets/index-B_AM_cWn.js','./assets/index-D4dlVmWP.js','./assets/index-CMhWtA2j.js'}:
+    if scripts[0] in {'./assets/index-B_AM_cWn.js','./assets/index-D4dlVmWP.js','./assets/index-CMhWtA2j.js','./assets/index-DAb7AoZp.js'}:
         files += ('downloads/iaprod-personal-companion-20270102-2d795900.zip',)
     return files
 def public_app_ignore(source, path, names):
