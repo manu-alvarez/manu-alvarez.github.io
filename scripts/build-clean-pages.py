@@ -51,6 +51,7 @@ IAPROD_REVIEWED_PAIRS={
     ('./assets/index-DAb7AoZp.js','./assets/index-Dq94aUUn.css'),
     ('./assets/index-DiD2FoNh.js','./assets/index-Dq94aUUn.css'),
     ('./assets/index-CmFouDiO.js','./assets/index-Dq94aUUn.css'),
+    ('./assets/index-KPYSpzpJ.js','./assets/index-uBwltEj2.css'),
 }
 def iaprod_runtime_files(data):
     scripts=re.findall(r'<script[^>]+src\s*=\s*["\']([^"\']+)["\']',data,re.I)
@@ -58,10 +59,14 @@ def iaprod_runtime_files(data):
     if len(scripts)!=1 or len(styles)!=1 or (scripts[0],styles[0]) not in IAPROD_REVIEWED_PAIRS or 'api.php' in data or 'chat.mjs' in data:
         raise SystemExit('IAProd verified original orbital frontend required; refusing legacy bundle')
     files = STRICT_PUBLIC_FILES['iaprod-os']+(scripts[0][2:],styles[0][2:])
-    if scripts[0] in {'./assets/index-B_AM_cWn.js','./assets/index-D4dlVmWP.js','./assets/index-CMhWtA2j.js','./assets/index-DAb7AoZp.js','./assets/index-DiD2FoNh.js','./assets/index-CmFouDiO.js'}:
+    if scripts[0] in {'./assets/index-B_AM_cWn.js','./assets/index-D4dlVmWP.js','./assets/index-CMhWtA2j.js','./assets/index-DAb7AoZp.js','./assets/index-DiD2FoNh.js','./assets/index-CmFouDiO.js','./assets/index-KPYSpzpJ.js'}:
         files += ('downloads/iaprod-personal-companion-20270102-2d795900.zip',)
-    if scripts[0]=='./assets/index-CmFouDiO.js':
+    if scripts[0] in {'./assets/index-CmFouDiO.js','./assets/index-KPYSpzpJ.js'}:
         files += ('downloads/iaprod-personal-companion-20270102-1f4eed38.zip',)
+    if scripts[0]=='./assets/index-KPYSpzpJ.js':
+        if '<link rel="modulepreload" crossorigin href="./assets/chat-flow-BLOEujZ-.js">' not in data:
+            raise SystemExit('IAProd reviewed chat flow preload absent')
+        files += ('assets/chat-flow-BLOEujZ-.js',)
     return files
 def public_app_ignore(source, path, names):
     ignored=ignore(path,names)
