@@ -19,7 +19,7 @@ export async function assertAvailability(action){
     const r=await fetch(cfg.endpoint+'/health',{method:'GET',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(6000)});
     if(!r.ok)throw Error('health unavailable');
     const data=await r.json();if(!data.available||typeof data.available[kind]!=='boolean')throw Error('health unavailable');
-    healthCached={value:data.available,until:Date.now()+10000};return data.available;
+    healthCached={value:data.available,sharedConceptConfigured:data.sharedConceptConfigured===true,until:Date.now()+10000};return data.available;
    })().finally(()=>{healthPending=undefined});
    state=await healthPending;
   }
@@ -77,8 +77,9 @@ export async function effectiveTextAvailability(profile='simple'){
  if(await ownerTextAvailable(profile))return;
  return assertAvailability('generate');
 }
-async function autoGenerate(prompt,profile){
- return routedText(profile,prompt,async payload=>{await assertAvailability('generate');return authorized('generate',payload);});
+export async function sharedConceptAvailable(){try{await assertAvailability('generate');return healthCached?.sharedConceptConfigured===true}catch{return false}}
+async function autoGenerate(prompt,profile,shared){
+ return routedText(profile,prompt,async payload=>{await assertAvailability('generate');return authorized('generate',{...payload,...(shared??{})});});
 }
 export async function gateway(action,payload){
  if(action==='answer'){
@@ -88,7 +89,7 @@ export async function gateway(action,payload){
   return result;
  }
  if(!Object.hasOwn(fields,action)||typeof payload?.[fields[action]]!=='string')throw Error('Solicitud no válida.');
- if(action==='generate')return autoGenerate(payload.prompt,payload.profile??inferTextProfile(payload.prompt));
+ if(action==='generate'){const profile=payload.profile??inferTextProfile(payload.prompt);const shared=profile==='simple'&&payload.sharedConsent===true&&payload.sharedScope==='concept'&&typeof payload.sharedText==='string'&&new TextEncoder().encode(payload.sharedText).length<=2500?{sharedConsent:true,sharedScope:'concept',sharedText:payload.sharedText}:undefined;return autoGenerate(payload.prompt,profile,shared);}
  await assertAvailability(action);
  if(action==='image'){
   const blob=await authorized(action,{prompt:payload.prompt});
